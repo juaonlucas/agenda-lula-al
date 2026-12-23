@@ -101,9 +101,10 @@ function pagina(bg, bgE, luz, dentro) {
 <defs><filter id="grao" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="2" seed="13" result="n"/>
 <feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.6 0 0 0 -.8" result="na"/><feComposite in="SourceAlpha" in2="na" operator="arithmetic" k2="1" k3="1" k4="-1" result="m"/>
 <feComponentTransfer in="m" result="mm"><feFuncA type="linear" slope="9"/></feComponentTransfer><feComponentTransfer in="SourceGraphic" result="s"><feFuncA type="linear" slope="200"/></feComponentTransfer><feComposite in="s" in2="mm" operator="in"/></filter>
-${[2, 5, 9, 14].map(n => `<filter id="df${n}" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="${n}"/></filter>`).join('')}
+${[2, 3, 4, 5, 9, 14].map(n => `<filter id="df${n}" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="${n}"/></filter>`).join('')}
 <filter id="sb" x="-30%" y="-30%" width="170%" height="170%" color-interpolation-filters="sRGB"><feDropShadow dx="24" dy="26" stdDeviation="20" flood-color="${bgE}" flood-opacity=".75"/></filter>
 <filter id="sbt" x="-10%" y="-20%" width="120%" height="150%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="${bgE}" flood-opacity=".55"/></filter>
+<filter id="sbl" x="-20%" y="-20%" width="150%" height="160%" color-interpolation-filters="sRGB"><feDropShadow dx="10" dy="16" stdDeviation="12" flood-color="${bgE}" flood-opacity=".4"/></filter>
 <filter id="foto" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="saturate" values="1.08" result="c0"/><feComponentTransfer in="c0" result="c"><feFuncR type="linear" slope="1.08" intercept="-.05"/><feFuncG type="linear" slope="1.08" intercept="-.055"/><feFuncB type="linear" slope="1.08" intercept="-.065"/></feComponentTransfer>
 <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="ab"/><feFlood flood-color="#ffd98a" flood-opacity=".85"/><feComposite in2="ab" operator="out" result="borda0"/><feComposite in="borda0" in2="SourceAlpha" operator="in" result="borda"/>
 <feGaussianBlur in="SourceAlpha" stdDeviation="30" result="sa"/><feOffset in="sa" dx="26" dy="24" result="so"/><feFlood flood-color="#3a0208" flood-opacity=".8"/><feComposite in2="so" operator="in" result="sombra"/>
@@ -129,13 +130,15 @@ const CAPA = process.env.CAPA !== 'vermelho' ? { bg: C.verde, esc: '#054a20', lu
 const slides = [
   // CAPA
   pagina(CAPA.bg, CAPA.esc, CAPA.luz,
-    // cartaz centralizado: luz > fita do carrossel > título > etiqueta > Lula no trenó > base escura granulada > frase e logo
+    // cartaz centralizado: luz > fita do carrossel > título > etiqueta > Lula no trenó > base escura em degradê liso > frase e logo
     BR(600, 600, 600, CAPA.brilho, .9) + sobe(fita(-90, 90)) +
     SB(`<text x="73" y="204" font-family="G125" font-weight="900" font-size="209" fill="#fff">5</text><text x="276" y="204" font-family="${TIT}" font-weight="900" font-size="177" fill="#fff">PRESENTES</text>`, 'sbt') +
     `<path d="M176 200C164 232 190 252 182 284" fill="none" stroke="${C.ouro}" stroke-width="6" stroke-linecap="round"/>` +
     SB(G(182, 294, .86, -6, S(P('M-48 -48H48L150 45V250Q150 272 128 272H-128Q-150 272 -150 250V45Z'), C.creme, C.cremeE, 45) + `<circle r="17" fill="${C.verm}"/>` + T(0, 98, 60, C.verm, 'E TEM UM') + `<text x="0" y="188" font-family="G75" font-weight="900" font-size="112" fill="${C.verm}" text-anchor="middle">PLUS</text>` + T(0, 248, 58, C.verm, 'NO FINAL'))) +
     SB(IMG('lula-treno', 545, 948, 1040), 'foto') +
-    `<defs><linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CAPA.base}" stop-opacity="0"/><stop offset=".1" stop-color="${CAPA.base}"/><stop offset="1" stop-color="${CAPA.fim}"/></linearGradient><linearGradient id="baseg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CAPA.base}" stop-opacity="0"/><stop offset="1" stop-color="${CAPA.base}"/></linearGradient></defs><rect x="0" y="878" width="1080" height="84" fill="url(#baseg)" filter="url(#grao)"/><rect x="0" y="908" width="1080" height="442" fill="url(#base)"/>` +
+    `<defs><linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CAPA.base}" stop-opacity="0"/><stop offset=".08" stop-color="${CAPA.base}" stop-opacity=".2"/><stop offset=".16" stop-color="${CAPA.base}" stop-opacity=".68"/><stop offset=".23" stop-color="${CAPA.base}"/><stop offset="1" stop-color="${CAPA.fim}"/></linearGradient></defs><rect x="0" y="820" width="1080" height="530" fill="url(#base)"/>` +
+    // primeiro plano levemente desfocado: galho com bola (direita) e estrela (canto de baixo)
+    SB(DF(2, IMG('galho', 1010, 462, 420)), 'sbl') + SB(DF(4, IMG('estrela', 72, 1424, 305))) +
     (L(1040, 74, '#fff', 'DO GOVERNO LULA PRA') + L(1112, 90, C.ouro, 'CLASSE TRABALHADORA EM 2026')).replaceAll('x="80"', 'x="540" text-anchor="middle"') +
     `<image href="${logo}" x="410" y="1112" width="268" height="187"/>` + sobe(seta())),
   // 1
