@@ -3,7 +3,7 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
 const C = { verm:'#e0161d', vermE:'#8f0710', azul:'#1565e0', azulE:'#0a2f86', verde:'#17a63a', verdeE:'#07602a', ouro:'#ffcf1a', ouroE:'#e07a00',
   creme:'#fff3da', cremeE:'#e3a76a', roxo:'#5b1fa8', roxoE:'#2b0a5e', rosa:'#ff4fa3', rosaE:'#b80f6b', ciano:'#63dcf5', cianoE:'#1583c4', tinta:'#2a0a2e', marrom:'#a3562a', marromE:'#5a2410' };
 const TIT = 'Titulo'; // Big Shoulders Display Black
-const FACES = [['Titulo', 'titulo', 900], ['G50', 'gorda50', 900], ['G75', 'gorda75', 900], ['G125', 'gorda125', 900], ['Sora', 'texto600', 600], ['Sora', 'texto800', 800]]
+const FACES = [['Titulo', 'titulo', 900], ['G50', 'gorda50', 900], ['G75', 'gorda75', 900], ['G125', 'gorda125', 900], ['Sora', 'texto300', 300], ['Sora', 'texto600', 600], ['Sora', 'texto800', 800]]
   .map(([n, f, w]) => `@font-face{font-family:${n};font-weight:${w};src:url(data:font/ttf;base64,${fs.readFileSync(path.join(__dirname, 'fontes', f + '.ttf')).toString('base64')})}`).join('');
 // linha de título: g() troca para a fonte encorpada dentro da mesma linha
 const L = (y, tam, cor, t, f = TIT) => `<text class="t" x="80" y="${y}" font-family="${f}" font-weight="900" font-size="${tam}" fill="${cor}"${f === TIT ? '' : ` letter-spacing="${{ G125: '-.058em', G75: '-.004em', G50: '.008em' }[f]}"`}>${t}</text>`;
@@ -93,7 +93,7 @@ const fita = (d1, d2, a = 0, b = 1080) => { const p = (o) => `M${a - 5} ${Y + o}
 const fitaLivre = d => { const g = 'f' + (++id); return `<defs><linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="270" y2="0" spreadMethod="reflect"><stop offset="0" stop-color="${C.ouroE}" stop-opacity="0"/><stop offset="1" stop-color="${C.ouroE}" stop-opacity=".85"/></linearGradient></defs><path d="${d}" fill="none" stroke="${C.ouro}" stroke-width="46"/><path d="${d}" fill="none" stroke="url(#${g})" stroke-width="46" filter="url(#grao)"/>`; };
 const etiqueta = (n) => G(84, 84, 1, 0, S(P('M0 38L34 0H330Q344 0 344 14V62Q344 76 330 76H34Z'), C.ouro, C.ouroE, 20, null, .8, .5) + `<circle cx="36" cy="38" r="10" fill="${C.tinta}"/>` + `<text x="62" y="53" font-family="${TIT}" font-weight="900" font-size="41" fill="${C.tinta}" letter-spacing="1">PRESENTE ${n} DE 5</text>`);
 const titulo = (ls, tam, cor2 = C.ouro, y0 = 200) => { let y = y0; return ls.map((l, i) => { const s = tam[i]; y += s * 1.0; const t = `<text class="t" x="80" y="${y}" font-family="${TIT}" font-weight="900" font-size="${s}" fill="${i === ls.length - 1 ? cor2 : '#fff'}">${l}</text>`; y += s * .13; return t; }).join(''); };
-const texto = (ls, nota, y = 1150) => ls.map((l, i) => `<text x="80" y="${y + i * 50}" font-family="Sora" font-weight="600" font-size="37" fill="#fff">${l}</text>`).join('') + (nota ? `<text x="80" y="${y + ls.length * 50 + 14}" font-family="Sora" font-weight="600" font-size="25" fill="#fff" opacity=".85">${nota}</text>` : '');
+const texto = (ls, nota, y = 1150) => ls.map((l, i) => `<text x="80" y="${y + i * 50}" font-family="Sora" font-weight="600" font-size="37" fill="#fff">${l}</text>`).join('') + (nota ? `<text x="80" y="${y + ls.length * 50 + 8}" font-family="Sora" font-weight="300" font-size="20" fill="#fff">${nota}</text>` : '');
 
 const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, '../../imagens/logo_pt_alagoas_maceio.png')).toString('base64');
 function pagina(bg, bgE, luz, dentro) {
@@ -104,6 +104,8 @@ function pagina(bg, bgE, luz, dentro) {
 <radialGradient id="bl" cx=".5" cy=".58" r=".55"><stop offset="0" stop-color="${luz}" stop-opacity=".75"/><stop offset="1" stop-color="${luz}" stop-opacity="0"/></radialGradient>
 <linearGradient id="be" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="${bgE}" stop-opacity="0"/><stop offset="1" stop-color="${bgE}" stop-opacity=".8"/></linearGradient></defs>
 <rect width="1080" height="1350" fill="${bg}"/><rect width="1080" height="1350" fill="url(#bl)" filter="url(#grao)"/><rect width="1080" height="1350" fill="url(#be)" filter="url(#grao)"/>${dentro}</svg>`; }
+// sobe todo o conteúdo do slide para igualar as margens de cima e de baixo (62px)
+const sobe = c => `<g transform="translate(0 -22)">${c}</g>`;
 const b = t => `<tspan class="b">${t}</tspan>`;
 
 const slides = [
@@ -113,32 +115,32 @@ const slides = [
     S(E(700, 600, 385), C.verde, C.verdeE, 60, '#8fe04a') +
     `<text x="80" y="250" textLength="920" lengthAdjust="spacingAndGlyphs" font-family="G50" font-weight="900" font-size="272" fill="${C.ouro}">5 PRESENTES</text>` +
     IMG('lula', 700, 1152, 762) +
-    `<defs><linearGradient id="somb" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="${C.roxoE}" stop-opacity="0"/><stop offset="1" stop-color="${C.roxoE}" stop-opacity=".5"/></linearGradient><mask id="mlula" style="mask-type:alpha">${IMG('lula', 700, 1152, 762)}</mask></defs><g mask="url(#mlula)"><rect x="300" y="850" width="780" height="180" fill="url(#somb)" filter="url(#grao)"/></g>` +
-    S(R(-20, 1020, 1120, 360), C.roxo, C.roxoE, 80, '#a43fe0') + S(R(-40, 976, 1160, 76, 12), C.ouro, C.ouroE, 80, '#fff3a0') + G(196, 1000, .62, 0, laco()) +
+    `<defs><linearGradient id="somb" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="${C.roxoE}" stop-opacity="0"/><stop offset="1" stop-color="${C.roxoE}" stop-opacity=".5"/></linearGradient><mask id="mlula" style="mask-type:alpha">${IMG('lula', 700, 1152, 762)}</mask></defs><g mask="url(#mlula)"><rect x="300" y="826" width="780" height="180" fill="url(#somb)" filter="url(#grao)"/></g>` +
+    S(R(-20, 996, 1120, 384), C.roxo, C.roxoE, 80, '#a43fe0') + S(R(-40, 952, 1160, 76, 12), C.ouro, C.ouroE, 80, '#fff3a0') + G(196, 976, .62, 0, laco()) +
     `<path d="M170 235C150 330 190 380 196 452" fill="none" stroke="${C.creme}" stroke-width="7" stroke-linecap="round"/>` +
     G(196, 462, .92, -5, S(P('M-48 -48H48L150 45V250Q150 272 128 272H-128Q-150 272 -150 250V45Z'), C.creme, C.cremeE, 45) + `<circle r="17" fill="${C.verm}"/>` + T(0, 98, 60, C.verm, 'E TEM UM') + `<text x="0" y="188" font-family="G75" font-weight="900" font-size="112" fill="${C.verm}" text-anchor="middle">PLUS</text>` + T(0, 248, 58, C.verm, 'NO FINAL')) +
-    L(1150, 78, '#fff', 'DO GOVERNO LULA PRA') + L(1222, 90, C.ouro, 'CLASSE TRABALHADORA EM 2026') +
-    `<image href="${logo}" x="76" y="1238" width="136" height="95"/>` + seta()),
+    L(1124, 78, '#fff', 'DO GOVERNO LULA PRA') + L(1196, 90, C.ouro, 'CLASSE TRABALHADORA EM 2026') +
+    `<image href="${logo}" x="76" y="1208" width="118" height="82"/>` + sobe(seta())),
   // 1
-  pagina(C.azul, C.azulE, '#4fa8ff', etiqueta(1) + L(264, 100, '#fff', 'FIM DA') + L(490, 400, C.ouro, 'ESCALA 6X1', 'G50') + seta() + fita(-90, 90) + G(905, 705, 1, 0, sol(84)) + chao(540, 1070, 480, 36, C.azulE) + G(170, 770, 1, -4, coqueiro()) + G(545, 830, 1, -3, calendario()) + G(860, 1024, .95, 8, capacete()) +
-    texto([`Agora são ${b('duas folgas por semana')}, sem cortar`, 'salário. A jornada máxima caiu pra 42 horas', 'e chega a 40 em dezembro de 2027.'], 'Emenda Constitucional 141/2026.')),
+  pagina(C.azul, C.azulE, '#4fa8ff', sobe(etiqueta(1) + L(264, 100, '#fff', 'FIM DA') + L(490, 400, C.ouro, 'ESCALA 6X1', 'G50') + seta() + fita(-90, 90) + G(905, 705, 1, 0, sol(84)) + chao(540, 1070, 480, 36, C.azulE) + G(170, 770, 1, -4, coqueiro()) + G(545, 830, 1, -3, calendario()) + G(860, 1024, .95, 8, capacete()) +
+    texto([`Agora são ${b('duas folgas por semana')}, sem cortar`, 'salário. A jornada máxima caiu pra 42 horas', 'e chega a 40 em dezembro de 2027.'], 'Emenda Constitucional 141/2026.'))),
   // 2
-  pagina(C.roxo, C.roxoE, '#a43fe0', etiqueta(2) + L(260, 96, '#fff', 'FIM DAS') + L(446, 252, C.ouro, 'BETS', 'G125').replace('x="80"', 'x="69"') + seta() + fita(-90, 90) + chao(600, 1080, 380, 36, C.roxoE) + G(640, 770, 1, 8, celular()) + corrente(400, 640, 880, 960, 9) + corrente(880, 660, 400, 930, 9) + G(642, 800, 1.1, 0, cadeado()) + G(200, 960, 1, -12, moeda(78)) + G(300, 1030, .8, 14, moeda(70)) +
-    texto(['Lula assinou a medida provisória que', `${b('proíbe sites, apps e propaganda')} de aposta.`, 'Salário é pra casa, não pra cassino.'], 'MP 1.394/2026: já está valendo. Falta o Congresso votar.')),
+  pagina(C.roxo, C.roxoE, '#a43fe0', sobe(etiqueta(2) + L(260, 96, '#fff', 'FIM DAS') + L(446, 252, C.ouro, 'BETS', 'G125').replace('x="80"', 'x="69"') + seta() + fita(-90, 90) + chao(600, 1080, 380, 36, C.roxoE) + G(640, 770, 1, 8, celular()) + corrente(400, 640, 880, 960, 9) + corrente(880, 660, 400, 930, 9) + G(642, 800, 1.1, 0, cadeado()) + G(200, 960, 1, -12, moeda(78)) + G(300, 1030, .8, 14, moeda(70)) +
+    texto(['Lula assinou a medida provisória que', `${b('proíbe sites, apps e propaganda')} de aposta.`, 'Salário é pra casa, não pra cassino.'], 'MP 1.394/2026: já está valendo. Falta o Congresso votar.'))),
   // 3
-  pagina(C.verde, C.verdeE, '#7fdc3f', etiqueta(3) + L(280, 118, '#fff', 'IMPOSTO DE RENDA') + L(440, 188, C.ouro, `<tspan font-family="G75">ZERO</tspan><tspan font-size="118" dx="24">ATÉ R$ 5 MIL</tspan>`) + seta() + fita(-90, 90) + chao(540, 1080, 420, 36, C.verdeE) + G(540, 800, 1.08, -5, contracheque()) + G(205, 1000, 1.15, -10, moeda(80)) + G(880, 960, 1.35, 12, moeda(80)) + G(780, 1045, .9, -8, moeda(70)) + G(870, 620, .8, 18, moeda(64)) + G(160, 640, .65, -18, moeda(64)) +
-    texto([`Quem ganha ${b('até R$ 5 mil por mês')} parou de`, 'pagar em janeiro. Quem ganha até R$ 7.350', 'paga menos.'], 'Lei 15.270/2025, valendo desde janeiro de 2026.')),
+  pagina(C.verde, C.verdeE, '#7fdc3f', sobe(etiqueta(3) + L(280, 118, '#fff', 'IMPOSTO DE RENDA') + L(440, 188, C.ouro, `<tspan font-family="G75">ZERO</tspan><tspan font-size="118" dx="24">ATÉ R$ 5 MIL</tspan>`) + seta() + fita(-90, 90) + chao(540, 1080, 420, 36, C.verdeE) + G(540, 800, 1.08, -5, contracheque()) + G(205, 1000, 1.15, -10, moeda(80)) + G(880, 960, 1.35, 12, moeda(80)) + G(780, 1045, .9, -8, moeda(70)) + G(870, 620, .8, 18, moeda(64)) + G(160, 640, .65, -18, moeda(64)) +
+    texto([`Quem ganha ${b('até R$ 5 mil por mês')} parou de`, 'pagar em janeiro. Quem ganha até R$ 7.350', 'paga menos.'], 'Lei 15.270/2025, valendo desde janeiro de 2026.'))),
   // 4
-  pagina('#f26a12', '#a52a05', '#ffb02e', etiqueta(4) + L(290, 118, '#fff', 'BOTIJÃO') + L(462, 215, '#fff6b0', 'DE GRAÇA', 'G75') + seta() + fita(-90, 90) + chao(540, 1085, 460, 36, '#8a1f05') + IMG('botijao', 345, 1088, 405) + G(790, 1015, .7, 0, chama()) + G(695, 1025, .58, 0, chama()) + G(885, 1025, .58, 0, chama()) + G(790, 835, 1, 0, panela()) +
-    texto(['O Gás do Povo garante a recarga gratuita', `pra cerca de ${b('15 milhões de famílias')}`, 'de baixa renda.'], 'Pra famílias do CadÚnico, conforme as regras do programa.').replace('class="b"', 'font-weight="800" fill="#fff6b0"')),
+  pagina('#f26a12', '#a52a05', '#ffb02e', sobe(etiqueta(4) + L(290, 118, '#fff', 'BOTIJÃO') + L(462, 215, '#fff6b0', 'DE GRAÇA', 'G75') + seta() + fita(-90, 90) + chao(540, 1085, 460, 36, '#8a1f05') + IMG('botijao', 345, 1088, 405) + G(790, 1015, .7, 0, chama()) + G(695, 1025, .58, 0, chama()) + G(885, 1025, .58, 0, chama()) + G(790, 835, 1, 0, panela()) +
+    texto(['O Gás do Povo garante a recarga gratuita', `pra cerca de ${b('15 milhões de famílias')}`, 'de baixa renda.'], 'Pra famílias do CadÚnico, conforme as regras do programa.').replace('class="b"', 'font-weight="800" fill="#fff6b0"'))),
   // 5
-  pagina('#e0388c', '#8a0d52', '#ff8ac0', etiqueta(5) + L(268, 104, '#fff', 'MAIS TEMPO') + L(474, 262, C.ouro, 'PRA SER PAI', 'G50') + fita(-90, 90) + IMG('pai', 545, 1112, 445) +
-    S(P('M0 1088Q540 1040 1080 1088V1350H0Z'), '#b81f6e', '#6d0840', 90) + seta() +
-    texto([`A licença-paternidade passa de 5 pra ${b('10 dias')}`, `em janeiro, 15 em 2028 e ${b('20 dias em 2029')}.`, 'Quem trabalha também cuida.'], 'Lei 15.371/2026, sancionada por Lula em março.')),
+  pagina('#e0388c', '#8a0d52', '#ff8ac0', sobe(etiqueta(5) + L(268, 104, '#fff', 'MAIS TEMPO') + L(474, 262, C.ouro, 'PRA SER PAI', 'G50') + fita(-90, 90) + IMG('pai', 545, 1112, 445) +
+    S(P('M0 1088Q540 1040 1080 1088V1400H0Z'), '#b81f6e', '#6d0840', 90) + seta() +
+    texto([`A licença-paternidade passa de 5 pra ${b('10 dias')}`, `em janeiro, 15 em 2028 e ${b('20 dias em 2029')}.`, 'Quem trabalha também cuida.'], 'Lei 15.371/2026, sancionada por Lula em março.'))),
   // PLUS
-  pagina(C.verm, C.vermE, '#ff6a3c', G(84, 70, 1, 0, S(R(0, 0, 458, 92, 16), C.verde, C.verdeE, 20) + `<text x="24" y="69" font-family="${TIT}" font-weight="900" font-size="58" fill="#fff">+1: O PLUS DE 2027</text>`) + L(320, 300, C.ouro, 'CESTA BÁSICA', 'G75') + L(424, 130, '#fff', 'COM IMPOSTO FEDERAL ZERO') + fita(-90, 40, 0, 1080) + chao(540, 1064, 440, 36, C.vermE) +
-    IMG('cesta', 540, 1072, 700) +
-    texto([`A partir de ${b('1º de janeiro')}, arroz, feijão, leite,`, 'carne, café e pão ficam livres do novo', 'imposto federal. Comida mais leve no bolso.'], null, 1130) + `<text x="80" y="1310" font-family="${TIT}" font-weight="900" font-size="44" fill="${C.ouro}">MANDA PRA QUEM TRABALHA</text><image href="${logo}" x="885" y="1240" width="125" height="87"/>`),
+  pagina(C.verm, C.vermE, '#ff6a3c', G(80, 62, .85, 0, S(R(0, 0, 458, 92, 16), C.verde, C.verdeE, 20) + `<text x="24" y="69" font-family="${TIT}" font-weight="900" font-size="58" fill="#fff">+1: O PLUS DE 2027</text>`) + L(296, 300, C.ouro, 'CESTA BÁSICA', 'G75') + L(398, 130, '#fff', 'COM IMPOSTO FEDERAL ZERO') + `<g transform="translate(0 -22)">${fita(-90, 40, 0, 1080)}</g>` + chao(540, 1030, 440, 36, C.vermE) +
+    IMG('cesta', 540, 1038, 700) +
+    texto([`A partir de ${b('1º de janeiro')}, arroz, feijão, leite,`, 'carne, café e pão ficam livres do novo', 'imposto federal. Comida mais leve no bolso.'], null, 1098) + `<text x="80" y="1284" font-family="${TIT}" font-weight="900" font-size="44" fill="${C.ouro}">MANDA PRA QUEM TRABALHA</text><image href="${logo}" x="880" y="1201" width="125" height="87"/>`),
 ];
 (async () => { const br = await chromium.launch(); const p = await br.newPage({ viewport: { width: 1080, height: 1350 } });
   for (let i = 0; i < slides.length; i++) { await p.setContent(slides[i]); await p.evaluate(async () => { await document.fonts.ready; for (const t of document.querySelectorAll('text.t')) { const w = t.getComputedTextLength(); if (w > 920) t.setAttribute('font-size', t.getAttribute('font-size') * 920 / w); }
