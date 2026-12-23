@@ -11,16 +11,11 @@ const escuro = '#8f0712', fim = '#5a020a';
 const degrade = [[0, 0], [.07, .06], [.14, .22], [.21, .5], [.27, .78], [.32, .94], [.36, 1]].map(([o, a]) => `<stop offset="${o}" stop-color="${escuro}" stop-opacity="${a}"/>`).join('');
 
 const CLA = { w: 600, base: 1016, x: 62, y: 33, lu: 353, prop: 387 / 353 };
-const tr = `fill="none" stroke="${C.verm}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"`;
-const ICO = {
-  data: `<g ${tr}><rect x="-20" y="-16" width="40" height="36" rx="6"/><path d="M-20 -4H20M-10 -23V-11M10 -23V-11"/></g>`,
-  hora: `<g ${tr}><circle r="21"/><path d="M0 -12V1L9 7"/></g>`,
-  local: `<g ${tr}><path d="M0 23C-13 7 -18 0 -18 -7A18 18 0 0 1 18 -7C18 0 13 7 0 23Z"/><circle cy="-7" r="6"/></g>`,
-};
-const quadro = (x, w, ico, rot, valor, linhas) => SB(`<g transform="translate(${x} 1046)"><rect width="${w}" height="138" rx="22" fill="${C.creme}"/>` +
-  `<g transform="translate(${valor ? 43 : 46} ${valor ? 38 : 69}) scale(${valor ? .8 : 1})">${ico}</g>` +
-  (valor ? `<text x="72" y="51" font-family="${TIT}" font-weight="900" font-size="37" fill="${C.verm}">${rot}</text><text x="24" y="122" font-family="${TIT}" font-weight="900" font-size="68" fill="${C.tinta}">${valor}</text>`
-    : `<text x="84" y="54" font-family="${TIT}" font-weight="900" font-size="41" fill="${C.verm}">${rot}</text>` + linhas.map((l, i) => `<text x="84" y="${88 + i * 32}" font-family="Sora" font-weight="600" font-size="26" fill="${C.tinta}">${l}</text>`).join('')) + '</g>');
+// utilitários (data, hora, local, traje): blocos tipográficos sobrepostos, sem ícones
+const vinho = '#4a0008';
+const tarja = (x, y, w, h, fundo, cor, t, tam, giro = 0, r = 12) => SB(`<g transform="translate(${x} ${y}) rotate(${giro})"><rect width="${w}" height="${h}" rx="${r}" fill="${fundo}"/><text x="${w / 2}" y="${h / 2 + tam * .365}" text-anchor="middle" font-family="${TIT}" font-weight="900" font-size="${tam}" fill="${cor}">${t}</text></g>`, 'sbl');
+const adesivo = (x, y, tam, t, cor, borda) => { const tx = (dy, extra) => `<text x="${x}" y="${y + dy}" font-family="G75" font-weight="900" font-size="${tam}" letter-spacing="-.005em" ${extra}>${t}</text>`;
+  return [12, 9, 6, 3, 0].map(d => tx(d, `fill="${vinho}" stroke="${vinho}" stroke-width="${borda}" stroke-linejoin="round"`)).join('') + tx(0, `fill="${cor}"`); };
 
 const card = pagina(C.verm, C.vermE, '#ff6a3c',
   BR(600, 620, 560, '#ffc233', .85) + `<g transform="translate(0 -60)">${fita(-90, 90)}</g>` +
@@ -37,11 +32,16 @@ const card = pagina(C.verm, C.vermE, '#ff6a3c',
     `<text transform="translate(235 303) skewY(-3.7)" font-size="33">SEM MEDO DE SER FELIZ</text><text transform="translate(130 254.500) skewY(-4.6)" font-size="17.5" fill="${C.ouro}">VEM CANTAR</text></g></g>`, 'foto') +
   // base
   `<defs><filter id="mancha" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="22"/></filter><linearGradient id="base" x1="0" y1="0" x2="0" y2="1">${degrade}<stop offset="1" stop-color="${fim}"/></linearGradient></defs><rect x="0" y="925" width="1080" height="425" fill="url(#base)"/>` +
-  // quadros de informação
-  quadro(62, 226, ICO.data, 'SÁBADO', '26/12') + quadro(304, 226, ICO.hora, 'HORÁRIO', '15H') +
-  quadro(546, 472, ICO.local, 'ASSOCIAÇÃO COMERCIAL', null, ['Rua Sá e Albuquerque,', '467, Jaraguá']) +
+  // utilitários
+  `<defs><linearGradient id="gOuro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".48" stop-color="#ffd84a"/><stop offset=".5" stop-color="#ffc40f"/><stop offset="1" stop-color="#ffae00"/></linearGradient><linearGradient id="gVerm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3a2e"/><stop offset="1" stop-color="#c80d16"/></linearGradient></defs>` +
+  SB(`<g transform="translate(0 0) rotate(-4 260 1130) skewX(0)"><g transform="translate(236 0) skewX(-9)">${adesivo(24, 1190, 166, '26/12', 'url(#gOuro)', 26)}</g></g>`) +
+  tarja(70, 1030, 176, 54, '#fff', C.verm, 'SÁBADO', 44, -4) +
+  tarja(330, 1180, 164, 62, 'url(#gVerm)', '#fff', 'ÀS 15H', 50, -4) +
+  SB(`<rect x="530" y="1070" width="488" height="134" rx="26" fill="#fff"/>`) +
+  tarja(546, 1036, 456, 70, 'url(#gVerm)', '#fff', 'ASSOCIAÇÃO COMERCIAL', 46, 0, 16) +
+  `<text x="774" y="1149" text-anchor="middle" font-family="Sora" font-weight="600" font-size="24" fill="${C.tinta}">Rua Sá e Albuquerque, 467, Jaraguá</text>` +
+  tarja(580, 1176, 388, 54, C.ouro, C.tinta, 'VENHA DE BRANCO OU VERMELHO', 30, 0, 25) +
   // rodapé
-  `<image href="${logo}" x="62" y="1202" width="166" height="116"/>` +
-  `<g transform="translate(1018 1260)"><rect x="-500" y="-32" width="500" height="64" rx="32" fill="none" stroke="#fff" stroke-width="3"/><text x="-250" y="14" text-anchor="middle" font-family="${TIT}" font-weight="900" font-size="38" fill="#fff">VENHA DE BRANCO OU VERMELHO</text></g>`);
+  `<image href="${logo}" x="468" y="1236" width="144" height="100"/>`);
 (async () => { const br = await chromium.launch(), p = await br.newPage({ viewport: { width: 1080, height: 1350 } });
   await p.setContent(card); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: path.join(__dirname, 'card.png') }); await br.close(); })();
