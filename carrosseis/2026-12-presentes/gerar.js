@@ -1,0 +1,137 @@
+// Gera os 7 slides (1080x1350). Uso: node gerar.js  (fontes Anton e Sora instaladas)
+const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+const C = { verm:'#e0161d', vermE:'#8f0710', azul:'#1565e0', azulE:'#0a2f86', verde:'#17a63a', verdeE:'#07602a', ouro:'#ffcf1a', ouroE:'#e07a00',
+  creme:'#fff3da', cremeE:'#e3a76a', roxo:'#5b1fa8', roxoE:'#2b0a5e', rosa:'#ff4fa3', rosaE:'#b80f6b', ciano:'#63dcf5', cianoE:'#1583c4', tinta:'#2a0a2e', marrom:'#a3562a', marromE:'#5a2410' };
+let id = 0;
+// S: forma chapada + sombra granulada (ang = direção para onde a sombra cresce) + luz granulada opcional
+function S(el, base, dark, ang = 45, luz = null, forca = 1, ini = .25) {
+  const g = 'g' + (++id), r = ang * Math.PI / 180, x = Math.cos(r) / 2, y = Math.sin(r) / 2;
+  const lg = (n, c, s, i, f) => `<linearGradient id="${n}" x1="${.5 - s*x}" y1="${.5 - s*y}" x2="${.5 + s*x}" y2="${.5 + s*y}"><stop offset="${i}" stop-color="${c}" stop-opacity="0"/><stop offset="1" stop-color="${c}" stop-opacity="${f}"/></linearGradient>`;
+  let o = `<${el} fill="${base}"/><defs>${lg(g, dark, 1, ini, forca)}${luz ? lg(g + 'l', luz, -1, .5, .75) : ''}</defs><${el} fill="url(#${g})" filter="url(#grao)"/>`;
+  if (luz) o += `<${el} fill="url(#${g}l)" filter="url(#grao)"/>`;
+  return o;
+}
+const R = (x, y, w, h, r = 0) => `rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"`;
+const E = (x, y, a, b = a) => `ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}"`;
+const P = d => `path d="${d}"`;
+const G = (x, y, s, rot, c) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${c}</g>`;
+const T = (x, y, s, c, t, f = 'Anton', extra = '') => `<text x="${x}" y="${y}" font-family="${f}" font-size="${s}" fill="${c}" text-anchor="middle" ${extra}>${t}</text>`;
+const chao = (x, y, a, b, c) => { const g = 'c' + (++id); return `<defs><radialGradient id="${g}"><stop offset=".2" stop-color="${c}" stop-opacity=".95"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs><ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="url(#${g})" filter="url(#grao)"/>`; };
+
+const laco = (c = C.ouro, e = C.ouroE) =>
+  S(P('M-10 0C-60 60 -110 110 -150 120L-128 78L-172 70C-120 50 -60 20 -10 -10Z'), c, e, 160) + S(P('M10 0C60 60 110 110 150 120L128 78L172 70C120 50 60 20 10 -10Z'), c, e, 20) +
+  S(P('M0 0C-60 -110 -190 -130 -200 -50C-206 20 -90 40 0 0Z'), c, e, 20, '#fff3a0') + S(P('M0 0C60 -110 190 -130 200 -50C206 20 90 40 0 0Z'), c, e, 160, '#fff3a0') +
+  S(P('M-20 -8C-80 -70 -150 -80 -155 -45C-155 -10 -80 8 -20 -8Z'), e, C.vermE, 0) + S(P('M20 -8C80 -70 150 -80 155 -45C155 -10 80 8 20 -8Z'), e, C.vermE, 180) + S(R(-34, -36, 68, 66, 22), c, e, 70, '#fff3a0');
+
+const coqueiro = () => S(P('M-18 300C-30 180 -10 80 20 0L46 6C22 90 14 190 26 300Z'), C.marrom, C.marromE, 0) +
+  [[-160,1],[-115,1],[-60,1],[-15,1],[25,1],[-200,1]].map(([a, s]) => G(32, 0, s, a, S(P('M0 0C50 -60 150 -60 215 10C190 0 175 6 165 18C150 2 135 4 122 18C108 2 92 4 80 16C60 4 30 6 0 0Z'), C.verde, C.verdeE, 60, '#8fe04a'))).join('') +
+  S(E(22, 18, 20), C.marrom, C.marromE, 45) + S(E(52, 22, 18), C.marrom, C.marromE, 45);
+
+const sol = (r = 90) => Array.from({ length: 12 }, (_, i) => G(0, 0, 1, i * 30, `<path d="M-15 ${-r - 16}L0 ${-r - 58}L15 ${-r - 16}Z" fill="${C.ouro}"/>`)).join('') + S(E(0, 0, r), C.ouro, C.ouroE, 50, '#fff6b0');
+
+const calendario = () => S(R(-250, -200, 500, 430, 30), C.creme, C.cremeE, 55) + S(P('M-250 -170Q-250 -200 -220 -200H220Q250 -200 250 -170V-100H-250Z'), C.verm, C.vermE, 20) +
+  [-150, 0, 150].map(x => S(R(x - 13, -238, 26, 74, 13), '#ffffff', '#8a8fb5', 0)).join('') +
+  ['SEG','TER','QUA','QUI','SEX'].map((d, i) => { const x = -184 + i * 92; return S(R(x - 39, -78, 78, 84, 12), '#f3d9ae', C.cremeE, 60) + T(x, -24, 32, C.tinta, d); }).join('') +
+  S(R(-223, 26, 215, 180, 20), C.verde, C.verdeE, 50, '#8fe04a') + S(R(8, 26, 215, 180, 20), C.azul, C.azulE, 50, C.ciano) +
+  T(-115, 112, 66, '#fff', 'SÁB') + T(116, 112, 66, '#fff', 'DOM') + T(-115, 172, 42, C.ouro, 'FOLGA') + T(116, 172, 42, C.ouro, 'FOLGA');
+
+const capacete = () => S(P('M-120 20C-120 -120 120 -120 120 20Z'), C.ouro, C.ouroE, 30, '#fff3a0') + S(P('M-26 20C-34 -40 -30 -90 -20 -98H20C30 -90 34 -40 26 20Z'), C.ouro, C.ouroE, 0) + S(R(-160, 8, 320, 34, 17), C.ouro, C.ouroE, 70);
+
+const cadeado = () => `<path d="M-62 0V-60A62 62 0 0 1 62 -60V0" fill="none" stroke="#dfe3f5" stroke-width="34"/><path d="M-50 0V-60A50 50 0 0 1 50 -60V0" fill="none" stroke="#8a8fb5" stroke-width="8"/>` +
+  S(R(-105, -10, 210, 170, 30), C.ouro, C.ouroE, 45, '#fff3a0') + `<circle cx="0" cy="62" r="24" fill="${C.tinta}"/><path d="M-11 70H11L18 118H-18Z" fill="${C.tinta}"/>`;
+
+const elo = (x, y, r) => G(x, y, 1, r, `<rect x="-38" y="-21" width="76" height="42" rx="21" fill="none" stroke="#6d6f96" stroke-width="17"/><rect x="-38" y="-23" width="76" height="42" rx="21" fill="none" stroke="#dfe3f5" stroke-width="11"/>`);
+const corrente = (x1, y1, x2, y2, n) => { const a = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI; return Array.from({ length: n }, (_, i) => elo(x1 + (x2 - x1) * i / (n - 1), y1 + (y2 - y1) * i / (n - 1), a)).join(''); };
+
+const cereja = () => `<path d="M-22 20C-16 -20 0 -40 26 -50M24 26C26 0 26 -30 26 -50" fill="none" stroke="${C.verdeE}" stroke-width="8"/>` + S(E(-24, 28, 24), C.verm, C.vermE, 45, '#ff9a8a') + S(E(24, 34, 24), C.verm, C.vermE, 45, '#ff9a8a');
+const celular = () => S(R(-165, -300, 330, 610, 48), '#3a2560', C.tinta, 30) + S(R(-143, -276, 286, 562, 30), C.rosa, C.roxo, 80) + `<rect x="-45" y="-266" width="90" height="20" rx="10" fill="${C.tinta}"/>` +
+  T(0, -165, 74, C.ouro, 'BET') + S(R(-125, -130, 250, 150, 20), C.ouro, C.ouroE, 60) + [-78, 0, 78].map(x => S(R(x - 35, -112, 70, 114, 10), C.creme, C.cremeE, 90)).join('') +
+  T(-78, -28, 74, C.verm, '7') + G(0, -58, .8, 0, cereja()) + T(78, -28, 74, C.verm, '7') +
+  S(R(-100, 200, 200, 58, 29), C.verde, C.verdeE, 60) + T(0, 242, 36, '#fff', 'APOSTAR') +
+  `<path d="M143 -230L70 -170L98 -140L20 -70L52 -40L-20 40M70 -170L30 -200M52 -40L110 10L96 60" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="bevel"/>`;
+
+const moeda = (r = 70, t = 'R$') => S(E(8, 8, r), C.ouroE, C.vermE, 45) + S(E(0, 0, r), C.ouro, C.ouroE, 45, '#fff6b0') + `<circle r="${r * .78}" fill="none" stroke="${C.ouroE}" stroke-width="5"/>` + T(0, r * .32, r * .85, C.vermE, t);
+const contracheque = () => S(P('M-220 -260H220V250L183 225L147 250L110 225L73 250L37 225L0 250L-37 225L-73 250L-110 225L-147 250L-183 225L-220 250Z'), C.creme, C.cremeE, 50) +
+  S(R(-220, -260, 440, 84), C.azul, C.azulE, 10) + T(0, -200, 46, '#fff', 'CONTRACHEQUE') +
+  `<g font-family="Sora" font-weight="800" font-size="30" fill="${C.tinta}"><text x="-186" y="-118">Salário</text><text x="186" y="-118" text-anchor="end">R$ 5.000</text></g><path d="M-186 -88H186" stroke="${C.cremeE}" stroke-width="5" stroke-dasharray="12 9"/>` +
+  `<text x="-186" y="-34" font-family="Sora" font-weight="800" font-size="30" fill="${C.tinta}">Imposto de Renda</text>` + S(R(-186, -8, 372, 176, 24), C.verde, C.verdeE, 40, '#8fe04a') + T(0, 128, 128, '#fff', 'R$ 0');
+
+const botijao = () => S(P('M-120 -230H120V-150H-120Z'), C.azul, C.azulE, 0) + `<rect x="-78" y="-208" width="156" height="42" rx="21" fill="${C.azulE}"/>` + S(R(-28, -196, 56, 56, 8), C.ouro, C.ouroE, 0) +
+  S(R(-130, 205, 260, 44, 12), C.azulE, C.tinta, 0) + S(P('M-190 -40C-190 -130 -110 -165 0 -165C110 -165 190 -130 190 -40V110C190 190 110 225 0 225C-110 225 -190 190 -190 110Z'), C.azul, C.azulE, 25, C.ciano, 1, .35) +
+  `<path d="M-190 30C-100 58 100 58 190 30" fill="none" stroke="${C.azulE}" stroke-width="7"/>` ;
+const chama = () => S(P('M0 -130C20 -70 85 -40 80 35C76 95 40 120 0 120C-40 120 -78 95 -80 40C-82 5 -58 -15 -48 -50C-30 -40 -22 -25 -20 -8C2 -40 8 -80 0 -130Z'), '#ff7a1a', C.verm, 90) + S(P('M4 -30C12 0 44 20 42 58C40 92 20 106 0 106C-22 106 -42 92 -42 62C-42 38 -26 28 -20 8C-10 14 -6 22 -4 32C6 14 8 -8 4 -30Z'), C.ouro, C.ouroE, 90, '#fff6b0');
+const panela = () => S(R(-215, -30, 70, 34, 17), C.tinta, '#000', 0) + S(R(145, -30, 70, 34, 17), C.tinta, '#000', 0) + S(P('M-160 -60H160V70C160 110 130 130 95 130H-95C-130 130 -160 110 -160 70Z'), C.verm, C.vermE, 25, '#ff8d6b') + S(R(-175, -88, 350, 36, 18), C.creme, C.cremeE, 20) + S(P('M-150 -88C-140 -150 140 -150 150 -88Z'), C.verm, C.vermE, 30, '#ff8d6b') + S(E(0, -148, 24, 18), C.tinta, '#000', 45);
+
+const pregador = () => S(R(-11, -34, 22, 80, 6), C.marrom, C.marromE, 0) + `<path d="M-11 -4H11" stroke="#dfe3f5" stroke-width="6"/>`;
+const camisa = () => S(P('M-105 -170C-60 -140 60 -140 105 -170L225 -95L172 5L128 -22V215H-128V-22L-172 5L-225 -95Z'), C.azul, C.azulE, 40, C.ciano) + `<path d="M-72 -160C-50 -105 50 -105 72 -160" fill="none" stroke="${C.azulE}" stroke-width="12"/>` + T(0, 40, 92, '#fff', 'PAI') + S(R(-90, 90, 180, 16, 8), C.ouro, C.ouroE, 0);
+const body = () => S(P('M-62 -110C-35 -90 35 -90 62 -110L135 -62L104 0L78 -14V60C78 90 40 96 30 135H-30C-40 96 -78 90 -78 60V-14L-104 0L-135 -62Z'), C.ouro, C.ouroE, 45, '#fff6b0') + `<path d="M-40 -100C-26 -66 26 -66 40 -100" fill="none" stroke="${C.ouroE}" stroke-width="8"/>` +
+  S(P('M0 40C-60 0 -38 -44 0 -18C38 -44 60 0 0 40Z'), C.verm, C.vermE, 45) + [-16, 0, 16].map(x => `<circle cx="${x}" cy="122" r="5" fill="#fff"/>`).join('');
+const meia = () => S(P('M-26 -70H30V10C30 26 74 30 78 56C80 78 62 84 40 84H-4C-22 84 -30 70 -28 50Z'), C.creme, C.cremeE, 45) + S(R(-32, -82, 68, 28, 10), C.verm, C.vermE, 0);
+
+const saco = (nome, c, e, cor = '#fff') => S(P('M-92 -140C-60 -120 60 -120 92 -140L84 -104C106 -40 108 80 96 140H-96C-108 80 -106 -40 -84 -104Z'), c, e, 30, '#ffffff') + S(R(-74, -42, 148, 84, 12), C.creme, C.cremeE, 40) + T(0, 20, 50, C.tinta, nome);
+const leite = () => S(P('M-60 -90L-34 -150H34L60 -90Z'), C.ciano, C.cianoE, 20) + S(R(-38, -176, 76, 32, 6), '#fff', C.cianoE, 20) + S(R(-60, -92, 120, 240, 4), '#fff', C.cianoE, 20) + S(R(-60, -30, 120, 76), C.azul, C.azulE, 20) + T(0, 26, 46, '#fff', 'LEITE');
+const pao = () => S(P('M-120 0C-130 -50 -60 -62 0 -62C60 -62 130 -50 120 0C112 44 60 50 0 50C-60 50 -112 44 -120 0Z'), '#f2a23a', C.marrom, 70, '#ffe08a') + `<path d="M-64 -30C-50 -8 -30 0 -14 2M-6 -34C8 -12 26 -4 44 -2" stroke="#ffe3a8" stroke-width="13" stroke-linecap="round" fill="none"/>`;
+const cesta = () => { let t = ''; for (let l = 0; l < 4; l++) for (let i = 0; i < 9; i++) t += S(R(-306 + i * 68 + (l % 2 ? 0 : 0), 0 + l * 48, 64, 42, 14), (i + l) % 2 ? '#d98a3d' : '#b9652a', C.marromE, 80);
+  return `<clipPath id="ces"><path d="M-310 -10H310L262 200H-262Z"/></clipPath><path d="M-310 -10H310L262 200H-262Z" fill="${C.marromE}"/><g clip-path="url(#ces)">${t}</g>` + S(R(-334, -34, 668, 46, 23), '#e39a4a', C.marromE, 70); };
+
+const caixa = (w, h, c, e, luz) => S(R(-w/2, 0, w, h, 10), c, e, 20, luz) + S(R(-w*.09, 0, w*.18, h), C.ouro, C.ouroE, 60);
+const tampa = (w, c, e) => S(R(-w*.55, -70, w*1.1, 74, 12), c, e, 30) + S(R(-w*.09, -70, w*.18, 74), C.ouro, C.ouroE, 60);
+
+// fita contínua: entra e sai de cada slide na mesma altura
+const Y = 800;
+const fita = (d1, d2, a = 0, b = 1080) => { const p = (o) => `M${a - 5} ${Y + o}C${a + 200} ${Y + d1 + o} ${b - 700} ${Y + d1 + o} ${(a + b) / 2} ${Y + o}S${b - 200} ${Y + d2 + o} ${b + 5} ${Y + o}`;
+  const g = 'f' + (++id); return `<path d="${p(0)}" fill="none" stroke="${C.ouro}" stroke-width="46"/><defs><linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="${a}" y1="0" x2="${(a + b) / 2}" y2="0" spreadMethod="reflect"><stop offset="0" stop-color="${C.ouroE}" stop-opacity="0"/><stop offset=".6" stop-color="${C.ouroE}" stop-opacity=".9"/><stop offset="1" stop-color="${C.ouroE}" stop-opacity=".1"/></linearGradient></defs><path d="${p(0)}" fill="none" stroke="url(#${g})" stroke-width="46" filter="url(#grao)"/>`; };
+
+const fitaLivre = d => { const g = 'f' + (++id); return `<defs><linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="270" y2="0" spreadMethod="reflect"><stop offset="0" stop-color="${C.ouroE}" stop-opacity="0"/><stop offset="1" stop-color="${C.ouroE}" stop-opacity=".85"/></linearGradient></defs><path d="${d}" fill="none" stroke="${C.ouro}" stroke-width="46"/><path d="${d}" fill="none" stroke="url(#${g})" stroke-width="46" filter="url(#grao)"/>`; };
+const etiqueta = (n) => G(84, 84, 1, 0, S(P('M0 38L34 0H330Q344 0 344 14V62Q344 76 330 76H34Z'), C.ouro, C.ouroE, 20, null, .8, .5) + `<circle cx="36" cy="38" r="10" fill="${C.tinta}"/>` + `<text x="62" y="53" font-family="Anton" font-size="41" fill="${C.tinta}" letter-spacing="1">PRESENTE ${n} DE 5</text>`);
+const titulo = (ls, tam, cor2 = C.ouro, y0 = 200) => { let y = y0; return ls.map((l, i) => { const s = tam[i]; y += s * 1.0; const t = `<text x="80" y="${y}" font-family="Anton" font-size="${s}" fill="${i === ls.length - 1 ? cor2 : '#fff'}">${l}</text>`; y += s * .13; return t; }).join(''); };
+const texto = (ls, nota, y = 1150) => ls.map((l, i) => `<text x="80" y="${y + i * 50}" font-family="Sora" font-weight="600" font-size="37" fill="#fff">${l}</text>`).join('') + (nota ? `<text x="80" y="${y + ls.length * 50 + 14}" font-family="Sora" font-weight="600" font-size="25" fill="#fff" opacity=".85">${nota}</text>` : '');
+
+const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, '../../imagens/logo_pt_alagoas_maceio.png')).toString('base64');
+function pagina(bg, bgE, luz, dentro) {
+  return `<!doctype html><meta charset="utf-8"><style>*{margin:0}body{width:1080px;height:1350px;overflow:hidden}tspan.b{font-weight:800;fill:${C.ouro}}</style><svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+<defs><filter id="grao" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="2" seed="13" result="n"/>
+<feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.6 0 0 0 -.8" result="na"/><feComposite in="SourceAlpha" in2="na" operator="arithmetic" k2="1" k3="1" k4="-1" result="m"/>
+<feComponentTransfer in="m" result="mm"><feFuncA type="linear" slope="9"/></feComponentTransfer><feComponentTransfer in="SourceGraphic" result="s"><feFuncA type="linear" slope="200"/></feComponentTransfer><feComposite in="s" in2="mm" operator="in"/></filter>
+<radialGradient id="bl" cx=".5" cy=".58" r=".55"><stop offset="0" stop-color="${luz}" stop-opacity=".75"/><stop offset="1" stop-color="${luz}" stop-opacity="0"/></radialGradient>
+<linearGradient id="be" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="${bgE}" stop-opacity="0"/><stop offset="1" stop-color="${bgE}" stop-opacity=".8"/></linearGradient></defs>
+<rect width="1080" height="1350" fill="${bg}"/><rect width="1080" height="1350" fill="url(#bl)" filter="url(#grao)"/><rect width="1080" height="1350" fill="url(#be)" filter="url(#grao)"/>${dentro}</svg>`; }
+const b = t => `<tspan class="b">${t}</tspan>`;
+
+const slides = [
+  // CAPA
+  pagina(C.verm, C.vermE, '#ff6a3c',
+    titulo(['5 PRESENTES'], [195], C.ouro, 55) + `<text x="82" y="372" font-family="Anton" font-size="75" fill="#fff">DO GOVERNO LULA PRA</text><text x="82" y="462" font-family="Anton" font-size="75" fill="#fff">CLASSE TRABALHADORA EM 2026</text>` +
+    fitaLivre('M860 1010C960 1010 960 855 1085 800') + chao(420, 1262, 420, 46, C.vermE) + chao(870, 1262, 210, 36, C.vermE) +
+    G(195, 790, .68, -13, contracheque()) + G(615, 765, .6, 11, celular()) + G(412, 720, .62, -2, calendario()) + G(215, 960, .5, -9, botijao()) + G(480, 925, .72, 8, body()) +
+    G(400, 960, 1, 0, caixa(580, 300, C.roxo, C.roxoE, '#a43fe0')) + S(R(90, 940, 620, 60, 12), C.roxo, C.roxoE, 60) + S(R(348, 940, 104, 60), C.ouro, C.ouroE, 60) +
+    G(870, 1060, 1, 0, caixa(270, 200, C.verde, C.verdeE, '#8fe04a') + tampa(270, C.verde, C.verdeE) + G(0, -70, .62, 0, laco())) +
+    `<circle cx="870" cy="1165" r="66" fill="${C.creme}"/>` + T(870, 1203, 104, C.verm, '+1') +
+    T(875, 632, 58, '#fff', 'E TEM UM') + T(875, 768, 136, C.ouro, 'PLUS') + T(875, 838, 58, '#fff', 'NO FINAL')),
+  // 1
+  pagina(C.azul, C.azulE, '#4fa8ff', etiqueta(1) + titulo(['FIM DA', 'ESCALA 6X1'], [120, 190], C.ouro, 175) + fita(-90, 90) + G(905, 705, 1, 0, sol(84)) + chao(540, 1070, 480, 36, C.azulE) + G(170, 770, 1, -4, coqueiro()) + G(545, 830, 1, -3, calendario()) + G(860, 1024, .95, 8, capacete()) +
+    texto([`Agora são ${b('duas folgas por semana')}, sem cortar`, 'salário. A jornada máxima caiu pra 42 horas', 'e chega a 40 em dezembro de 2027.'], 'Emenda Constitucional 141/2026.')),
+  // 2
+  pagina(C.roxo, C.roxoE, '#a43fe0', etiqueta(2) + titulo(['FIM DAS', 'BETS'], [120, 230], C.ouro, 175) + fita(-90, 90) + chao(600, 1080, 380, 36, C.roxoE) + G(640, 770, 1, 8, celular()) + corrente(400, 640, 880, 960, 9) + corrente(880, 660, 400, 930, 9) + G(642, 800, 1.1, 0, cadeado()) + G(200, 960, 1, -12, moeda(78)) + G(300, 1030, .8, 14, moeda(70)) +
+    texto(['Lula assinou a medida provisória que', `${b('proíbe sites, apps e propaganda')} de aposta.`, 'Salário é pra casa, não pra cassino.'], 'MP 1.394/2026: já está valendo. Falta o Congresso votar pra virar lei.')),
+  // 3
+  pagina(C.verde, C.verdeE, '#7fdc3f', etiqueta(3) + titulo(['IMPOSTO DE RENDA', 'ZERO ATÉ R$ 5 MIL'], [112, 132], C.ouro, 175) + fita(-90, 90) + chao(540, 1080, 420, 36, C.verdeE) + G(540, 800, 1.08, -5, contracheque()) + G(205, 1000, 1.15, -10, moeda(80)) + G(880, 960, 1.35, 12, moeda(80)) + G(780, 1045, .9, -8, moeda(70)) + G(870, 620, .8, 18, moeda(64)) + G(160, 640, .65, -18, moeda(64)) +
+    texto([`Quem ganha ${b('até R$ 5 mil por mês')} parou de`, 'pagar em janeiro. Quem ganha até R$ 7.350', 'paga menos.'], 'Lei 15.270/2025, valendo desde janeiro de 2026.')),
+  // 4
+  pagina('#f26a12', '#a52a05', '#ffb02e', etiqueta(4) + titulo(['BOTIJÃO', 'DE GRAÇA'], [120, 175], '#fff6b0', 175) + fita(-90, 90) + chao(540, 1085, 460, 36, '#8a1f05') + G(350, 845, .95, 0, botijao()) + G(350, 855, .885, 0, S(R(-200, -22, 400, 44), C.ouro, C.ouroE, 0) + laco()) + G(790, 1015, .7, 0, chama()) + G(695, 1025, .58, 0, chama()) + G(885, 1025, .58, 0, chama()) + G(790, 835, 1, 0, panela()) +
+    texto(['O Gás do Povo garante a recarga gratuita', `pra cerca de ${b('15 milhões de famílias')}`, 'de baixa renda.'], 'Botijão de 13 kg, pra famílias do CadÚnico dentro das regras do programa.').replace('class="b"', 'font-weight="800" fill="#fff6b0"')),
+  // 5
+  pagina('#e0388c', '#8a0d52', '#ff8ac0', etiqueta(5) + titulo(['MAIS TEMPO', 'PRA SER PAI'], [120, 180], C.ouro, 175) + fitaLivre('M-5 802C90 758 130 692 260 692C450 692 620 712 780 692C920 675 930 870 1085 800') +
+    G(300, 868, .97, -1, camisa()) + G(622, 830, 1.12, 2, body()) + G(822, 778, .95, 0, meia()) + G(930, 822, .95, 6, meia()) +
+    [[205,700],[395,698],[556,706],[690,704],[822,696],[936,744]].map(([x, y]) => G(x, y, 1.15, 0, pregador())).join('') +
+    texto([`A licença-paternidade passa de 5 pra ${b('10 dias')}`, `em janeiro, 15 em 2028 e ${b('20 dias em 2029')}.`, 'Quem trabalha também cuida.'], 'Lei 15.371/2026, sancionada por Lula em março.')),
+  // PLUS
+  pagina(C.verm, C.vermE, '#ff6a3c', G(84, 70, 1, 0, S(R(0, 0, 458, 92, 16), C.verde, C.verdeE, 20) + `<text x="24" y="69" font-family="Anton" font-size="58" fill="#fff">+1: O PLUS DE 2027</text>`) + titulo(['CESTA BÁSICA COM', 'IMPOSTO FEDERAL ZERO'], [106, 106], C.ouro, 175) + fita(-90, 40, 0, 1080) + chao(540, 1064, 440, 36, C.vermE) +
+    G(290, 735, 1, -7, saco('ARROZ', C.azul, C.azulE)) + G(470, 690, 1.05, 2, saco('FEIJÃO', C.marrom, C.marromE)) + G(634, 715, 1, 3, leite()) + G(796, 715, .92, 6, saco('CAFÉ', C.verde, C.verdeE)) + G(410, 850, .8, -12, pao()) + G(650, 855, .8, 8, pao()) + G(540, 860, 1.05, 0, cesta()) + G(540, 910, .85, 0, laco()) +
+    texto([`A partir de ${b('1º de janeiro')}, arroz, feijão, leite,`, 'carne, café e pão ficam livres do novo', 'imposto federal. Comida mais leve no bolso.'], null, 1130) + `<text x="80" y="1310" font-family="Anton" font-size="44" fill="${C.ouro}">MANDA PRA QUEM TRABALHA</text><image href="${logo}" x="885" y="1240" width="125" height="87"/>`),
+];
+(async () => { const br = await chromium.launch(); const p = await br.newPage({ viewport: { width: 1080, height: 1350 } });
+  for (let i = 0; i < slides.length; i++) { await p.setContent(slides[i]); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: path.join(__dirname, `slide-${i + 1}.png`) }); }
+  await p.setViewportSize({ width: 1720, height: 1110 });
+  const im = slides.map((_, i) => `<img src="data:image/png;base64,${fs.readFileSync(path.join(__dirname, `slide-${i + 1}.png`)).toString('base64')}" width="420">`).join('');
+  await p.setContent(`<style>*{margin:0}body{background:#222;display:flex;flex-wrap:wrap;gap:10px;padding:5px}</style>${im}`); await p.screenshot({ path: process.argv[2] || '/tmp/previa.png' }); await br.close(); })();
