@@ -123,17 +123,19 @@ const coracao = (c, e) => S(P('M0 90C-130 0 -82 -95 0 -40C82 -95 130 0 0 90Z'), 
 const folha = () => S(P('M0 0C50 -60 150 -60 215 10C190 0 175 6 165 18C150 2 135 4 122 18C108 2 92 4 80 16C60 4 30 6 0 0Z'), C.verde, C.verdeE, 60, '#8fe04a');
 const b = t => `<tspan class="b">${t}</tspan>`;
 
+// fundo da capa: vermelho (padrão) ou verde, com CAPA=verde node gerar.js
+const CAPA = process.env.CAPA === 'verde' ? { bg: C.verde, esc: '#054a20', luz: '#7fdc3f', brilho: '#d8f56a', base: '#07602a', fim: '#043d1a' }
+  : { bg: C.verm, esc: C.vermE, luz: '#ff6a3c', brilho: '#ffc233', base: '#8f0712', fim: '#6a020c' };
 const slides = [
   // CAPA
-  pagina(C.verm, C.vermE, '#ff6a3c',
-    // cartaz centralizado: luz > fita do carrossel > título > Lula > presentes na frente > base escura > frase e logo no centro
-    BR(540, 560, 560, '#ff8a3c', .85) + sobe(fita(-90, 90)) +
+  pagina(CAPA.bg, CAPA.esc, CAPA.luz,
+    // cartaz centralizado: luz > fita do carrossel > título > etiqueta > Lula no trenó > base escura granulada > frase e logo
+    BR(600, 600, 600, CAPA.brilho, .9) + sobe(fita(-90, 90)) +
     SB(`<text x="72" y="236" textLength="190" lengthAdjust="spacingAndGlyphs" font-family="G125" font-weight="900" font-size="256" fill="#fff">5</text><text x="286" y="236" textLength="714" lengthAdjust="spacingAndGlyphs" font-family="${TIT}" font-weight="900" font-size="217" fill="#fff">PRESENTES</text>`, 'sbt') +
-    SB(IMG('lula', 520, 1150, 760), 'foto') +
-    SB(IMG('caixa', 955, 1030, 310)) + SB(IMG('caixa', 145, 1035, 350)) +
-    `<defs><linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f0712" stop-opacity="0"/><stop offset=".17" stop-color="#8f0712"/><stop offset="1" stop-color="#6a020c"/></linearGradient><linearGradient id="baseg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f0712" stop-opacity="0"/><stop offset="1" stop-color="#8f0712"/></linearGradient></defs><rect x="0" y="918" width="1080" height="100" fill="url(#baseg)" filter="url(#grao)"/><rect x="0" y="950" width="1080" height="400" fill="url(#base)"/>` +
-    `<path d="M150 722C158 745 160 760 160 776" fill="none" stroke="${C.creme}" stroke-width="5" stroke-linecap="round"/>` +
-    SB(G(160, 782, .7, -6, S(P('M-48 -48H48L150 45V250Q150 272 128 272H-128Q-150 272 -150 250V45Z'), C.creme, C.cremeE, 45) + `<circle r="17" fill="${C.verm}"/>` + T(0, 98, 60, C.verm, 'E TEM UM') + `<text x="0" y="188" font-family="G75" font-weight="900" font-size="112" fill="${C.verm}" text-anchor="middle">PLUS</text>` + T(0, 248, 58, C.verm, 'NO FINAL'))) +
+    `<path d="M186 230C174 262 200 285 192 318" fill="none" stroke="${C.ouro}" stroke-width="6" stroke-linecap="round"/>` +
+    SB(G(192, 328, .86, -6, S(P('M-48 -48H48L150 45V250Q150 272 128 272H-128Q-150 272 -150 250V45Z'), C.creme, C.cremeE, 45) + `<circle r="17" fill="${C.verm}"/>` + T(0, 98, 60, C.verm, 'E TEM UM') + `<text x="0" y="188" font-family="G75" font-weight="900" font-size="112" fill="${C.verm}" text-anchor="middle">PLUS</text>` + T(0, 248, 58, C.verm, 'NO FINAL'))) +
+    SB(IMG('lula-treno', 545, 978, 1040), 'foto') +
+    `<defs><linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CAPA.base}" stop-opacity="0"/><stop offset=".1" stop-color="${CAPA.base}"/><stop offset="1" stop-color="${CAPA.fim}"/></linearGradient><linearGradient id="baseg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CAPA.base}" stop-opacity="0"/><stop offset="1" stop-color="${CAPA.base}"/></linearGradient></defs><rect x="0" y="908" width="1080" height="84" fill="url(#baseg)" filter="url(#grao)"/><rect x="0" y="938" width="1080" height="412" fill="url(#base)"/>` +
     (L(1064, 74, '#fff', 'DO GOVERNO LULA PRA') + L(1136, 90, C.ouro, 'CLASSE TRABALHADORA EM 2026')).replaceAll('x="80"', 'x="540" text-anchor="middle"') +
     `<image href="${logo}" x="425" y="1138" width="236" height="165"/>` + sobe(seta())),
   // 1
