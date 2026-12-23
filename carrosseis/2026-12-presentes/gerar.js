@@ -135,10 +135,11 @@ const slides = [
     SB(`<text x="73" y="204" font-family="G125" font-weight="900" font-size="209" fill="#fff">5</text><text x="276" y="204" font-family="${TIT}" font-weight="900" font-size="177" fill="#fff">PRESENTES</text>`, 'sbt') +
     `<path d="M176 200C164 232 190 252 182 284" fill="none" stroke="${C.ouro}" stroke-width="6" stroke-linecap="round"/>` +
     SB(G(182, 294, .86, -6, S(P('M-48 -48H48L150 45V250Q150 272 128 272H-128Q-150 272 -150 250V45Z'), C.creme, C.cremeE, 45) + `<circle r="17" fill="${C.verm}"/>` + T(0, 98, 60, C.verm, 'E TEM UM') + `<text x="0" y="188" font-family="G75" font-weight="900" font-size="112" fill="${C.verm}" text-anchor="middle">PLUS</text>` + T(0, 248, 58, C.verm, 'NO FINAL'))) +
+    SB(IMG('estrela', 60, 806, 200), 'sbl') + // estrela de glitter com rastro, atrás do trenó
     SB(IMG('lula-treno', 545, 948, 1040), 'foto') +
     `<defs><linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CAPA.base}" stop-opacity="0"/><stop offset=".08" stop-color="${CAPA.base}" stop-opacity=".2"/><stop offset=".16" stop-color="${CAPA.base}" stop-opacity=".68"/><stop offset=".23" stop-color="${CAPA.base}"/><stop offset="1" stop-color="${CAPA.fim}"/></linearGradient></defs><rect x="0" y="820" width="1080" height="530" fill="url(#base)"/>` +
-    // primeiro plano levemente desfocado: galho com bola (direita) e estrela (canto de baixo)
-    SB(DF(2, IMG('galho', 1010, 462, 420)), 'sbl') + SB(DF(4, IMG('estrela', 72, 1424, 305))) +
+    // primeiro plano em movimento: galho (direita)
+    SB(DF(2, IMG('galho', 1015, 446, 420)), 'sbl') +
     (L(1040, 74, '#fff', 'DO GOVERNO LULA PRA') + L(1112, 90, C.ouro, 'CLASSE TRABALHADORA EM 2026')).replaceAll('x="80"', 'x="540" text-anchor="middle"') +
     `<image href="${logo}" x="410" y="1112" width="268" height="187"/>` + sobe(seta())),
   // 1
