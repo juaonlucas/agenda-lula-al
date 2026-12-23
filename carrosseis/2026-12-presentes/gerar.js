@@ -7,7 +7,7 @@ const FACES = [['Titulo', 'titulo', 900], ['G50', 'gorda50', 900], ['G75', 'gord
   .map(([n, f, w]) => `@font-face{font-family:${n};font-weight:${w};src:url(data:font/ttf;base64,${fs.readFileSync(path.join(__dirname, 'fontes', f + '.ttf')).toString('base64')})}`).join('');
 // linha de título: g() troca para a fonte encorpada dentro da mesma linha
 const L = (y, tam, cor, t, f = TIT) => `<text class="t" x="80" y="${y}" font-family="${f}" font-weight="900" font-size="${tam}" fill="${cor}"${f === TIT ? '' : ' letter-spacing=".022em"'}>${t}</text>`;
-const seta = () => G(968, 1268, 1, 0, S(E(0, 0, 46), C.ouro, C.ouroE, 45, '#fff6b0') + `<path d="M-20 0H18M2 -17L19 0L2 17" fill="none" stroke="${C.tinta}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`);
+const seta = () => `<g transform="translate(934 1282)" fill="none" stroke="#fff" stroke-width="3.5"><rect x="-66" y="-29" width="132" height="58" rx="29"/><path d="M-26 0H25M10 -14L25 0L10 14" stroke-linejoin="round"/></g>`;
 let id = 0;
 // ilustrações geradas no Canva, já recortadas: centro x, base y, largura
 const IMG = (n, cx, base, w) => { const f = fs.readFileSync(path.join(__dirname, 'ilustracoes', n + '.png')), h = w * f.readUInt32BE(20) / f.readUInt32BE(16); return `<image href="data:image/png;base64,${f.toString('base64')}" x="${cx - w / 2}" y="${base - h}" width="${w}" height="${h}"/>`; };
