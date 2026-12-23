@@ -141,7 +141,8 @@ const slides = [
     SB(IMG('estrela', 60, 806, 200), 'sbl') + // estrela de glitter com rastro, atrás do trenó
     SB(IMG('lula-treno', 545, 964, 1040), 'foto') +
     `<defs><linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CAPA.base}" stop-opacity="0"/><stop offset=".08" stop-color="${CAPA.base}" stop-opacity=".2"/><stop offset=".16" stop-color="${CAPA.base}" stop-opacity=".68"/><stop offset=".23" stop-color="${CAPA.base}"/><stop offset="1" stop-color="${CAPA.fim}"/></linearGradient></defs><rect x="0" y="820" width="1080" height="530" fill="url(#base)"/>` +
-    // primeiro plano em movimento: galho (direita)
+    // primeiro plano em movimento: segunda estrela, espelhada (entre o trenó e a frase), e galho
+    SB(`<g transform="translate(1006 0) scale(-1 1)">${IMG('estrela', 0, 985, 176)}</g>`, 'sbl') +
     SB(DF(2, IMG('galho', 1015, 456, 420)), 'sbl') +
     (L(1040, 74, '#fff', 'DO GOVERNO LULA PRA') + L(1112, 90, C.ouro, 'CLASSE TRABALHADORA EM 2026')).replaceAll('x="80"', 'x="540" text-anchor="middle"') +
     `<image href="${logo}" x="410" y="1112" width="268" height="187"/>` + sobe(seta())),
