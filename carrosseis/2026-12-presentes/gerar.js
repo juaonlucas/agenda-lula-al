@@ -101,45 +101,65 @@ function pagina(bg, bgE, luz, dentro) {
 <defs><filter id="grao" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="2" seed="13" result="n"/>
 <feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.6 0 0 0 -.8" result="na"/><feComposite in="SourceAlpha" in2="na" operator="arithmetic" k2="1" k3="1" k4="-1" result="m"/>
 <feComponentTransfer in="m" result="mm"><feFuncA type="linear" slope="9"/></feComponentTransfer><feComponentTransfer in="SourceGraphic" result="s"><feFuncA type="linear" slope="200"/></feComponentTransfer><feComposite in="s" in2="mm" operator="in"/></filter>
+${[2, 5, 9, 14].map(n => `<filter id="df${n}" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="${n}"/></filter>`).join('')}
+<filter id="sb" x="-30%" y="-30%" width="170%" height="170%" color-interpolation-filters="sRGB"><feDropShadow dx="24" dy="26" stdDeviation="20" flood-color="${bgE}" flood-opacity=".75"/></filter>
+<filter id="sbt" x="-10%" y="-20%" width="120%" height="150%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="${bgE}" flood-opacity=".55"/></filter>
+<filter id="foto" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="saturate" values="1.08" result="c0"/><feComponentTransfer in="c0" result="c"><feFuncR type="linear" slope="1.08" intercept="-.05"/><feFuncG type="linear" slope="1.08" intercept="-.055"/><feFuncB type="linear" slope="1.08" intercept="-.065"/></feComponentTransfer>
+<feGaussianBlur in="SourceAlpha" stdDeviation="9" result="ab"/><feFlood flood-color="#ffd98a" flood-opacity=".85"/><feComposite in2="ab" operator="out" result="borda0"/><feComposite in="borda0" in2="SourceAlpha" operator="in" result="borda"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="30" result="sa"/><feOffset in="sa" dx="26" dy="24" result="so"/><feFlood flood-color="#3a0208" flood-opacity=".8"/><feComposite in2="so" operator="in" result="sombra"/>
+<feMerge><feMergeNode in="sombra"/><feMergeNode in="c"/><feMergeNode in="borda"/></feMerge></filter>
+<radialGradient id="lz" cx=".08" cy="0" r=".85"><stop offset="0" stop-color="${luz}" stop-opacity=".55"/><stop offset="1" stop-color="${luz}" stop-opacity="0"/></radialGradient>
+<radialGradient id="vg" cx=".45" cy=".45" r=".8"><stop offset=".6" stop-color="${bgE}" stop-opacity="0"/><stop offset="1" stop-color="${bgE}" stop-opacity=".7"/></radialGradient>
 <radialGradient id="bl" cx=".5" cy=".58" r=".55"><stop offset="0" stop-color="${luz}" stop-opacity=".75"/><stop offset="1" stop-color="${luz}" stop-opacity="0"/></radialGradient>
 <linearGradient id="be" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="${bgE}" stop-opacity="0"/><stop offset="1" stop-color="${bgE}" stop-opacity=".8"/></linearGradient></defs>
-<rect width="1080" height="1350" fill="${bg}"/><rect width="1080" height="1350" fill="url(#bl)" filter="url(#grao)"/><rect width="1080" height="1350" fill="url(#be)" filter="url(#grao)"/>${dentro}</svg>`; }
+<rect width="1080" height="1350" fill="${bg}"/><rect width="1080" height="1350" fill="url(#bl)" filter="url(#grao)"/><rect width="1080" height="1350" fill="url(#be)" filter="url(#grao)"/><rect width="1080" height="1350" fill="url(#vg)"/><rect width="1080" height="1350" fill="url(#lz)"/>${dentro}</svg>`; }
 // sobe todo o conteúdo do slide para igualar as margens de cima e de baixo (62px)
 const sobe = c => `<g transform="translate(0 -22)">${c}</g>`;
+// profundidade: DF = desfoque (longe ou perto demais da "câmera"), SB = sombra projetada no fundo, BR = brilho de luz
+const DF = (n, c) => `<g filter="url(#df${n})">${c}</g>`;
+const SB = (c, f = 'sb') => `<g filter="url(#${f})">${c}</g>`;
+const BR = (x, y, r, cor, o = .8) => { const g = 'b' + (++id); return `<defs><radialGradient id="${g}"><stop offset="0" stop-color="${cor}" stop-opacity="${o}"/><stop offset=".45" stop-color="${cor}" stop-opacity="${o * .45}"/><stop offset="1" stop-color="${cor}" stop-opacity="0"/></radialGradient></defs><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${g})"/>`; };
+const coracao = (c, e) => S(P('M0 90C-130 0 -82 -95 0 -40C82 -95 130 0 0 90Z'), c, e, 50, '#ffd0e4');
+const folha = () => S(P('M0 0C50 -60 150 -60 215 10C190 0 175 6 165 18C150 2 135 4 122 18C108 2 92 4 80 16C60 4 30 6 0 0Z'), C.verde, C.verdeE, 60, '#8fe04a');
 const b = t => `<tspan class="b">${t}</tspan>`;
 
 const slides = [
   // CAPA
   pagina(C.verm, C.vermE, '#ff6a3c',
-    // o Lula sai de dentro da caixa; o título principal fica fora do empilhamento automático (sem class "t")
-    S(E(700, 600, 385), C.verde, C.verdeE, 60, '#8fe04a') +
-    `<text x="80" y="250" textLength="920" lengthAdjust="spacingAndGlyphs" font-family="G50" font-weight="900" font-size="272" fill="${C.ouro}">5 PRESENTES</text>` +
-    IMG('lula', 700, 1152, 762) +
-    `<defs><linearGradient id="somb" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="${C.roxoE}" stop-opacity="0"/><stop offset="1" stop-color="${C.roxoE}" stop-opacity=".5"/></linearGradient><mask id="mlula" style="mask-type:alpha">${IMG('lula', 700, 1152, 762)}</mask></defs><g mask="url(#mlula)"><rect x="300" y="826" width="780" height="180" fill="url(#somb)" filter="url(#grao)"/></g>` +
+    // planos da capa: raios e luz > presentes desfocados > presentes com sombra > título > Lula > caixa > confete
+    `<g fill="#ffb13c" opacity=".2" filter="url(#df5)">${Array.from({ length: 14 }, (_, i) => `<path d="M0 0L-95 -1300H95Z" transform="translate(690 560) rotate(${i * 360 / 14 + 8})"/>`).join('')}</g>` +
+    BR(690, 610, 560, '#ffc233', .95) +
+    DF(9, IMG('caixa-azul', 415, 800, 200) + IMG('caixa', 1035, 560, 190)) +
+    DF(2, SB(IMG('caixa-rosa', 385, 975, 235)) + SB(IMG('caixa-azul', 985, 850, 310))) + SB(IMG('caixa-verde', 138, 985, 330)) +
+    SB(`<text x="80" y="250" textLength="920" lengthAdjust="spacingAndGlyphs" font-family="G50" font-weight="900" font-size="272" fill="${C.ouro}">5 PRESENTES</text>`, 'sbt') +
+    SB(IMG('lula', 700, 1152, 762), 'foto') +
+    `<defs><linearGradient id="somb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.roxoE}" stop-opacity="0"/><stop offset="1" stop-color="${C.roxoE}" stop-opacity=".5"/></linearGradient></defs><rect x="0" y="892" width="1080" height="62" fill="url(#somb)"/>` +
     S(R(-20, 996, 1120, 384), C.roxo, C.roxoE, 80, '#a43fe0') + S(R(-40, 952, 1160, 76, 12), C.ouro, C.ouroE, 80, '#fff3a0') + G(196, 976, .62, 0, laco()) +
-    `<path d="M170 235C150 330 190 380 196 452" fill="none" stroke="${C.creme}" stroke-width="7" stroke-linecap="round"/>` +
-    G(196, 462, .92, -5, S(P('M-48 -48H48L150 45V250Q150 272 128 272H-128Q-150 272 -150 250V45Z'), C.creme, C.cremeE, 45) + `<circle r="17" fill="${C.verm}"/>` + T(0, 98, 60, C.verm, 'E TEM UM') + `<text x="0" y="188" font-family="G75" font-weight="900" font-size="112" fill="${C.verm}" text-anchor="middle">PLUS</text>` + T(0, 248, 58, C.verm, 'NO FINAL')) +
+    `<path d="M170 235C158 270 190 290 196 322" fill="none" stroke="${C.creme}" stroke-width="7" stroke-linecap="round"/>` +
+    SB(G(196, 332, .92, -5, S(P('M-48 -48H48L150 45V250Q150 272 128 272H-128Q-150 272 -150 250V45Z'), C.creme, C.cremeE, 45) + `<circle r="17" fill="${C.verm}"/>` + T(0, 98, 60, C.verm, 'E TEM UM') + `<text x="0" y="188" font-family="G75" font-weight="900" font-size="112" fill="${C.verm}" text-anchor="middle">PLUS</text>` + T(0, 248, 58, C.verm, 'NO FINAL'))) +
+    [[330,300,-20,0],[1030,330,40,0],[455,560,15,0],[430,330,60,2],[40,300,50,5],[395,470,-35,2],[1050,420,10,5]].map(([x, y, a, n], i) => { const f = `<rect x="-11" y="-7" width="22" height="14" rx="3" fill="${[C.ouro, C.verde, '#ff8ac0', C.creme][i % 4]}" transform="translate(${x} ${y}) rotate(${a})"/>`; return n ? DF(n, f) : f; }).join('') +
+    DF(9, G(1050, 930, 1.5, 25, `<rect x="-34" y="-20" width="68" height="40" rx="8" fill="${C.ouro}"/>`) + G(18, 905, 1.3, -30, `<rect x="-34" y="-20" width="68" height="40" rx="8" fill="#ff8ac0"/>`)) +
     L(1124, 78, '#fff', 'DO GOVERNO LULA PRA') + L(1196, 90, C.ouro, 'CLASSE TRABALHADORA EM 2026') +
     `<image href="${logo}" x="76" y="1208" width="118" height="82"/>` + sobe(seta())),
   // 1
-  pagina(C.azul, C.azulE, '#4fa8ff', sobe(etiqueta(1) + L(264, 100, '#fff', 'FIM DA') + L(490, 400, C.ouro, 'ESCALA 6X1', 'G50') + seta() + fita(-90, 90) + G(905, 705, 1, 0, sol(84)) + chao(540, 1070, 480, 36, C.azulE) + G(170, 770, 1, -4, coqueiro()) + G(545, 830, 1, -3, calendario()) + G(860, 1024, .95, 8, capacete()) +
+  pagina(C.azul, C.azulE, '#4fa8ff', sobe(etiqueta(1) + L(264, 100, '#fff', 'FIM DA') + L(490, 400, C.ouro, 'ESCALA 6X1', 'G50') + seta() + fita(-90, 90) + BR(905, 705, 330, '#fff0a0', .75) + G(905, 705, 1, 0, sol(84)) + chao(540, 1070, 480, 36, C.azulE) + DF(2, G(170, 770, 1, -4, coqueiro())) + SB(G(545, 830, 1, -3, calendario())) + SB(G(860, 1024, .95, 8, capacete())) + DF(9, G(-70, 1075, 1.25, -28, folha())) +
     texto([`Agora são ${b('duas folgas por semana')}, sem cortar`, 'salário. A jornada máxima caiu pra 42 horas', 'e chega a 40 em dezembro de 2027.'], 'Emenda Constitucional 141/2026.'))),
   // 2
-  pagina(C.roxo, C.roxoE, '#a43fe0', sobe(etiqueta(2) + L(260, 96, '#fff', 'FIM DAS') + L(446, 252, C.ouro, 'BETS', 'G125').replace('x="80"', 'x="69"') + seta() + fita(-90, 90) + chao(600, 1080, 380, 36, C.roxoE) + G(640, 770, 1, 8, celular()) + corrente(400, 640, 880, 960, 9) + corrente(880, 660, 400, 930, 9) + G(642, 800, 1.1, 0, cadeado()) + G(200, 960, 1, -12, moeda(78)) + G(300, 1030, .8, 14, moeda(70)) +
+  pagina(C.roxo, C.roxoE, '#a43fe0', sobe(BR(640, 760, 480, '#ff6ad0', .5) + etiqueta(2) + L(260, 96, '#fff', 'FIM DAS') + L(446, 252, C.ouro, 'BETS', 'G125').replace('x="80"', 'x="69"') + seta() + fita(-90, 90) + chao(600, 1080, 380, 36, C.roxoE) + DF(5, G(925, 560, .62, 20, moeda()) + G(250, 640, .5, -20, moeda())) + SB(G(640, 770, 1, 8, celular())) + SB(corrente(400, 640, 880, 960, 9) + corrente(880, 660, 400, 930, 9)) + SB(G(642, 800, 1.1, 0, cadeado())) + SB(G(200, 960, 1, -12, moeda(78))) + SB(G(300, 1030, .8, 14, moeda(70))) + DF(9, G(1035, 1010, 1.75, 18, moeda())) +
     texto(['Lula assinou a medida provisória que', `${b('proíbe sites, apps e propaganda')} de aposta.`, 'Salário é pra casa, não pra cassino.'], 'MP 1.394/2026: já está valendo. Falta o Congresso votar.'))),
   // 3
-  pagina(C.verde, C.verdeE, '#7fdc3f', sobe(etiqueta(3) + L(280, 118, '#fff', 'IMPOSTO DE RENDA') + L(440, 188, C.ouro, `<tspan font-family="G75">ZERO</tspan><tspan font-size="118" dx="24">ATÉ R$ 5 MIL</tspan>`) + seta() + fita(-90, 90) + chao(540, 1080, 420, 36, C.verdeE) + G(540, 800, 1.08, -5, contracheque()) + G(205, 1000, 1.15, -10, moeda(80)) + G(880, 960, 1.35, 12, moeda(80)) + G(780, 1045, .9, -8, moeda(70)) + G(870, 620, .8, 18, moeda(64)) + G(160, 640, .65, -18, moeda(64)) +
+  pagina(C.verde, C.verdeE, '#7fdc3f', sobe(BR(540, 780, 520, '#e9ff8a', .6) + etiqueta(3) + L(280, 118, '#fff', 'IMPOSTO DE RENDA') + L(440, 188, C.ouro, `<tspan font-family="G75">ZERO</tspan><tspan font-size="118" dx="24">ATÉ R$ 5 MIL</tspan>`) + seta() + fita(-90, 90) + chao(540, 1080, 420, 36, C.verdeE) + DF(5, G(890, 610, .8, 18, moeda(64)) + G(215, 600, .6, -18, moeda(64)) + G(985, 760, .5, 10, moeda(64))) + SB(G(540, 800, 1.08, -5, contracheque())) + SB(G(205, 1000, 1.15, -10, moeda(80))) + SB(G(880, 960, 1.35, 12, moeda(80))) + SB(G(780, 1045, .9, -8, moeda(70))) + DF(9, G(18, 790, 1.7, -14, moeda())) +
     texto([`Quem ganha ${b('até R$ 5 mil por mês')} parou de`, 'pagar em janeiro. Quem ganha até R$ 7.350', 'paga menos.'], 'Lei 15.270/2025, valendo desde janeiro de 2026.'))),
   // 4
-  pagina('#f26a12', '#a52a05', '#ffb02e', sobe(etiqueta(4) + L(290, 118, '#fff', 'BOTIJÃO') + L(462, 215, '#fff6b0', 'DE GRAÇA', 'G75') + seta() + fita(-90, 90) + chao(540, 1085, 460, 36, '#8a1f05') + IMG('botijao', 345, 1088, 405) + G(790, 1015, .7, 0, chama()) + G(695, 1025, .58, 0, chama()) + G(885, 1025, .58, 0, chama()) + G(790, 835, 1, 0, panela()) +
+  pagina('#f26a12', '#a52a05', '#ffb02e', sobe(etiqueta(4) + L(290, 118, '#fff', 'BOTIJÃO') + L(462, 215, '#fff6b0', 'DE GRAÇA', 'G75') + seta() + fita(-90, 90) + chao(540, 1085, 460, 36, '#8a1f05') + DF(14, `<path d="M740 670C700 610 790 570 745 500M835 670C800 620 880 580 840 520" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" opacity=".55"/>`) + SB(IMG('botijao', 345, 1088, 405)) + BR(790, 990, 200, '#ffe04a', .9) + G(790, 1015, .7, 0, chama()) + G(695, 1025, .58, 0, chama()) + G(885, 1025, .58, 0, chama()) + SB(G(790, 835, 1, 0, panela())) + DF(9, G(1060, 1050, .95, 10, chama())) +
     texto(['O Gás do Povo garante a recarga gratuita', `pra cerca de ${b('15 milhões de famílias')}`, 'de baixa renda.'], 'Pra famílias do CadÚnico, conforme as regras do programa.').replace('class="b"', 'font-weight="800" fill="#fff6b0"'))),
   // 5
-  pagina('#e0388c', '#8a0d52', '#ff8ac0', sobe(etiqueta(5) + L(268, 104, '#fff', 'MAIS TEMPO') + L(474, 262, C.ouro, 'PRA SER PAI', 'G50') + fita(-90, 90) + IMG('pai', 545, 1112, 445) +
-    S(P('M0 1088Q540 1040 1080 1088V1400H0Z'), '#b81f6e', '#6d0840', 90) + seta() +
+  pagina('#e0388c', '#8a0d52', '#ff8ac0', sobe(BR(545, 760, 470, '#ffd6ea', .7) + etiqueta(5) + L(268, 104, '#fff', 'MAIS TEMPO') + L(474, 262, C.ouro, 'PRA SER PAI', 'G50') + fita(-90, 90) + DF(5, G(205, 640, .55, -16, coracao('#ff8ac0', '#c01f6e')) + G(900, 610, .7, 14, coracao('#ff8ac0', '#c01f6e')) + G(300, 940, .35, 10, coracao('#ff8ac0', '#c01f6e'))) + SB(IMG('pai', 545, 1112, 445)) +
+    S(P('M0 1088Q540 1040 1080 1088V1400H0Z'), '#b81f6e', '#6d0840', 90) + DF(9, G(1040, 985, 1.35, 18, coracao(C.ouro, C.ouroE)) + G(30, 1010, 1, -20, coracao(C.verm, C.vermE))) + seta() +
     texto([`A licença-paternidade passa de 5 pra ${b('10 dias')}`, `em janeiro, 15 em 2028 e ${b('20 dias em 2029')}.`, 'Quem trabalha também cuida.'], 'Lei 15.371/2026, sancionada por Lula em março.'))),
   // PLUS
-  pagina(C.verm, C.vermE, '#ff6a3c', G(80, 62, .85, 0, S(R(0, 0, 458, 92, 16), C.verde, C.verdeE, 20) + `<text x="24" y="69" font-family="${TIT}" font-weight="900" font-size="58" fill="#fff">+1: O PLUS DE 2027</text>`) + L(296, 300, C.ouro, 'CESTA BÁSICA', 'G75') + L(398, 130, '#fff', 'COM IMPOSTO FEDERAL ZERO') + `<g transform="translate(0 -22)">${fita(-90, 40, 0, 1080)}</g>` + chao(540, 1030, 440, 36, C.vermE) +
-    IMG('cesta', 540, 1038, 700) +
+  pagina(C.verm, C.vermE, '#ff6a3c', BR(540, 740, 540, '#ffb13c', .7) + G(80, 62, .85, 0, S(R(0, 0, 458, 92, 16), C.verde, C.verdeE, 20) + `<text x="24" y="69" font-family="${TIT}" font-weight="900" font-size="58" fill="#fff">+1: O PLUS DE 2027</text>`) + L(296, 300, C.ouro, 'CESTA BÁSICA', 'G75') + L(398, 130, '#fff', 'COM IMPOSTO FEDERAL ZERO') + `<g transform="translate(0 -22)">${fita(-90, 40, 0, 1080)}</g>` + chao(540, 1030, 440, 36, C.vermE) +
+    DF(5, IMG('caixa-verde', 95, 1000, 215) + IMG('caixa-azul', 1000, 985, 235)) + SB(IMG('cesta', 540, 1038, 700)) +
     texto([`A partir de ${b('1º de janeiro')}, arroz, feijão, leite,`, 'carne, café e pão ficam livres do novo', 'imposto federal. Comida mais leve no bolso.'], null, 1098) + `<text x="80" y="1284" font-family="${TIT}" font-weight="900" font-size="44" fill="${C.ouro}">MANDA PRA QUEM TRABALHA</text><image href="${logo}" x="880" y="1201" width="125" height="87"/>`),
 ];
 (async () => { const br = await chromium.launch(); const p = await br.newPage({ viewport: { width: 1080, height: 1350 } });
