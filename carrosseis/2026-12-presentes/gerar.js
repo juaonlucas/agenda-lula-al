@@ -124,6 +124,9 @@ const coracao = (c, e) => S(P('M0 90C-130 0 -82 -95 0 -40C82 -95 130 0 0 90Z'), 
 const folha = () => S(P('M0 0C50 -60 150 -60 215 10C190 0 175 6 165 18C150 2 135 4 122 18C108 2 92 4 80 16C60 4 30 6 0 0Z'), C.verde, C.verdeE, 60, '#8fe04a');
 const b = t => `<tspan class="b">${t}</tspan>`;
 
+// título da capa: gordo, em itálico, subindo, com bloco 3D colorido atrás
+const titulo3d = (cx, y, w, cor = C.verm, prof = 13) => { const t = (d, f) => `<text x="${d}" y="${d}" font-family="G50" font-weight="900" font-size="${(w / 3.85).toFixed(1)}" text-anchor="middle" letter-spacing=".028em" word-spacing=".03em" fill="${f}">5 PRESENTES</text>`;
+  return `<g transform="translate(${cx} ${y}) rotate(-4) skewX(-9)">${Array.from({ length: prof }, (_, i) => t(prof - i, cor)).join('')}${t(0, '#fff')}</g>`; };
 // fundo da capa: verde (padrão) ou vermelho, com CAPA=vermelho node gerar.js
 const CAPA = process.env.CAPA !== 'vermelho' ? { bg: C.verde, esc: '#054a20', luz: '#7fdc3f', brilho: '#d8f56a', base: '#07602a', fim: '#043d1a' }
   : { bg: C.verm, esc: C.vermE, luz: '#ff6a3c', brilho: '#ffc233', base: '#8f0712', fim: '#6a020c' };
@@ -132,14 +135,14 @@ const slides = [
   pagina(CAPA.bg, CAPA.esc, CAPA.luz,
     // cartaz centralizado: luz > fita do carrossel > título > etiqueta > Lula no trenó > base escura em degradê liso > frase e logo
     BR(600, 600, 600, CAPA.brilho, .9) + sobe(fita(-90, 90)) +
-    SB(`<text x="73" y="204" font-family="G125" font-weight="900" font-size="209" fill="#fff">5</text><text x="276" y="204" font-family="${TIT}" font-weight="900" font-size="177" fill="#fff">PRESENTES</text>`, 'sbt') +
-    `<path d="M176 200C164 232 190 252 182 284" fill="none" stroke="${C.ouro}" stroke-width="6" stroke-linecap="round"/>` +
-    SB(G(182, 294, .86, -6, S(P('M-48 -48H48L150 45V250Q150 272 128 272H-128Q-150 272 -150 250V45Z'), C.creme, C.cremeE, 45) + `<circle r="17" fill="${C.verm}"/>` + T(0, 98, 60, C.verm, 'E TEM UM') + `<text x="0" y="188" font-family="G75" font-weight="900" font-size="112" fill="${C.verm}" text-anchor="middle">PLUS</text>` + T(0, 248, 58, C.verm, 'NO FINAL'))) +
+    SB(titulo3d(541, 227, 905), 'sbt') +
+    `<path d="M160 254C148 280 180 296 172 322" fill="none" stroke="${C.ouro}" stroke-width="6" stroke-linecap="round"/>` +
+    SB(G(172, 332, .8, -6, S(P('M-48 -48H48L150 45V250Q150 272 128 272H-128Q-150 272 -150 250V45Z'), C.creme, C.cremeE, 45) + `<circle r="17" fill="${C.verm}"/>` + T(0, 98, 60, C.verm, 'E TEM UM') + `<text x="0" y="188" font-family="G75" font-weight="900" font-size="112" fill="${C.verm}" text-anchor="middle">PLUS</text>` + T(0, 248, 58, C.verm, 'NO FINAL'))) +
     SB(IMG('estrela', 60, 806, 200), 'sbl') + // estrela de glitter com rastro, atrás do trenó
-    SB(IMG('lula-treno', 545, 948, 1040), 'foto') +
+    SB(IMG('lula-treno', 545, 964, 1040), 'foto') +
     `<defs><linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CAPA.base}" stop-opacity="0"/><stop offset=".08" stop-color="${CAPA.base}" stop-opacity=".2"/><stop offset=".16" stop-color="${CAPA.base}" stop-opacity=".68"/><stop offset=".23" stop-color="${CAPA.base}"/><stop offset="1" stop-color="${CAPA.fim}"/></linearGradient></defs><rect x="0" y="820" width="1080" height="530" fill="url(#base)"/>` +
     // primeiro plano em movimento: galho (direita)
-    SB(DF(2, IMG('galho', 1015, 446, 420)), 'sbl') +
+    SB(DF(2, IMG('galho', 1015, 456, 420)), 'sbl') +
     (L(1040, 74, '#fff', 'DO GOVERNO LULA PRA') + L(1112, 90, C.ouro, 'CLASSE TRABALHADORA EM 2026')).replaceAll('x="80"', 'x="540" text-anchor="middle"') +
     `<image href="${logo}" x="410" y="1112" width="268" height="187"/>` + sobe(seta())),
   // 1
