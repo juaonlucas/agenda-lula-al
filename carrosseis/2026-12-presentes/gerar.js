@@ -144,6 +144,8 @@ const slides = [
     SB(IMG('estrela', 60, 806, 200), 'sbl') + // estrela de glitter com rastro, atrás do trenó
     SB(IMG('lula-treno', 545, 964, 1040), 'foto') +
     `<defs><linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CAPA.base}" stop-opacity="0"/><stop offset="0.07" stop-color="${CAPA.base}" stop-opacity="0.06"/><stop offset="0.14" stop-color="${CAPA.base}" stop-opacity="0.22"/><stop offset="0.21" stop-color="${CAPA.base}" stop-opacity="0.5"/><stop offset="0.27" stop-color="${CAPA.base}" stop-opacity="0.78"/><stop offset="0.32" stop-color="${CAPA.base}" stop-opacity="0.94"/><stop offset="0.36" stop-color="${CAPA.base}" stop-opacity="1"/><stop offset="1" stop-color="${CAPA.fim}"/></linearGradient></defs><rect x="0" y="750" width="1080" height="600" fill="url(#base)"/>` +
+    // presentes no canto de baixo, com luz atrás e sombra no chão
+    BR(130, 1270, 250, CAPA.luz, .38) + chao(140, 1352, 165, 20, CAPA.fim) + SB(IMG('presentes', 136, 1362, 236), 'sbl') +
     // primeiro plano em movimento: segunda estrela, espelhada (entre o trenó e a frase), e galho
     SB(`<g transform="translate(1006 0) scale(-1 1)">${IMG('estrela', 0, 985, 176)}</g>`, 'sbl') +
     SB(IMG('galho-nitido', 62, 1030, 280), 'sbl') + // galho nítido, à esquerda, entre o trenó e a frase
