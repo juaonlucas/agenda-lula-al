@@ -142,7 +142,7 @@ const slides = [
     L(1124, 78, '#fff', 'DO GOVERNO LULA PRA') + L(1196, 90, C.ouro, 'CLASSE TRABALHADORA EM 2026') +
     `<image href="${logo}" x="76" y="1208" width="118" height="82"/>` + sobe(seta())),
   // 1
-  pagina(C.azul, C.azulE, '#4fa8ff', sobe(etiqueta(1) + L(264, 100, '#fff', 'FIM DA') + L(490, 400, C.ouro, 'ESCALA 6X1', 'G50') + seta() + fita(-90, 90) + BR(905, 705, 330, '#fff0a0', .75) + G(905, 705, 1, 0, sol(84)) + chao(540, 1070, 480, 36, C.azulE) + DF(2, G(170, 770, 1, -4, coqueiro())) + SB(G(545, 830, 1, -3, calendario())) + SB(G(860, 1024, .95, 8, capacete())) + DF(9, G(-70, 1075, 1.25, -28, folha())) +
+  pagina(C.azul, C.azulE, '#4fa8ff', sobe(BR(920, 690, 330, '#ffe680', .6) + etiqueta(1) + L(264, 100, '#fff', 'FIM DA') + L(490, 400, C.ouro, 'ESCALA 6X1', 'G50') + seta() + fita(-90, 90) + IMG('sol', 920, 826, 262) + chao(540, 1070, 480, 36, C.azulE) + SB(IMG('coqueiro', 166, 1084, 362)) + SB(G(552, 830, 1, -3, calendario())) + SB(IMG('capacete', 893, 1094, 285)) +
     texto([`Agora são ${b('duas folgas por semana')}, sem cortar`, 'salário. A jornada máxima caiu pra 42 horas', 'e chega a 40 em dezembro de 2027.'], 'Emenda Constitucional 141/2026.'))),
   // 2
   pagina(C.roxo, C.roxoE, '#a43fe0', sobe(BR(640, 760, 480, '#ff6ad0', .5) + etiqueta(2) + L(260, 96, '#fff', 'FIM DAS') + L(446, 252, C.ouro, 'BETS', 'G125').replace('x="80"', 'x="69"') + seta() + fita(-90, 90) + chao(600, 1080, 380, 36, C.roxoE) + DF(5, G(925, 560, .62, 20, moeda()) + G(250, 640, .5, -20, moeda())) + SB(G(640, 770, 1, 8, celular())) + SB(corrente(400, 640, 880, 960, 9) + corrente(880, 660, 400, 930, 9)) + SB(G(642, 800, 1.1, 0, cadeado())) + SB(G(200, 960, 1, -12, moeda(78))) + SB(G(300, 1030, .8, 14, moeda(70))) + DF(9, G(1035, 1010, 1.75, 18, moeda())) +
@@ -159,7 +159,7 @@ const slides = [
     texto([`A licença-paternidade passa de 5 pra ${b('10 dias')}`, `em janeiro, 15 em 2028 e ${b('20 dias em 2029')}.`, 'Quem trabalha também cuida.'], 'Lei 15.371/2026, sancionada por Lula em março.'))),
   // PLUS
   pagina(C.verm, C.vermE, '#ff6a3c', BR(540, 740, 540, '#ffb13c', .7) + G(80, 62, .85, 0, S(R(0, 0, 458, 92, 16), C.verde, C.verdeE, 20) + `<text x="24" y="69" font-family="${TIT}" font-weight="900" font-size="58" fill="#fff">+1: O PLUS DE 2027</text>`) + L(296, 300, C.ouro, 'CESTA BÁSICA', 'G75') + L(398, 130, '#fff', 'COM IMPOSTO FEDERAL ZERO') + `<g transform="translate(0 -22)">${fita(-90, 40, 0, 1080)}</g>` + chao(540, 1030, 440, 36, C.vermE) +
-    DF(5, IMG('caixa-verde', 95, 1000, 215) + IMG('caixa-azul', 1000, 985, 235)) + SB(IMG('cesta', 540, 1038, 700)) +
+    SB(IMG('cesta', 540, 1038, 700)) +
     texto([`A partir de ${b('1º de janeiro')}, arroz, feijão, leite,`, 'carne, café e pão ficam livres do novo', 'imposto federal. Comida mais leve no bolso.'], null, 1098) + `<text x="80" y="1284" font-family="${TIT}" font-weight="900" font-size="44" fill="${C.ouro}">MANDA PRA QUEM TRABALHA</text><image href="${logo}" x="880" y="1201" width="125" height="87"/>`),
 ];
 (async () => { const br = await chromium.launch(); const p = await br.newPage({ viewport: { width: 1080, height: 1350 } });
