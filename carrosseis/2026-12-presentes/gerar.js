@@ -130,6 +130,12 @@ const bloco3d = (x, y, tam, fonte, txt, cor, prof, esp = 0) => { const t = (d, f
   // contorno grafite fino: em volta do bloco inteiro e da face branca
   return camadas.map(d => t(d, cor, fio)).join('') + camadas.map(d => t(d, cor)).join('') + t(0, '#fff', fio); };
 const titulo3d = (x, y) => `<g transform="translate(${x} ${y}) rotate(-4) skewX(-9)">${bloco3d(0, 26, 345, 'G75', '5', C.verm, 14)}${bloco3d(209, 1, 181, TIT, 'PRESENTES', '#e09a00', 11, -.016)}</g>`;
+// canto de baixo: clarão + poeira de glitter dourada que rareia ao se afastar do canto, com alguns brilhos em cruz
+const luzes = luz => { let n = 11; const r = () => (n = n * 16807 % 2147483647) / 2147483647;
+  const po = Array.from({ length: 95 }, () => { const d = r() ** .8 * 400, a = r() * Math.PI / 2, x = d * Math.cos(a) * 1.02, y = 1350 - d * Math.sin(a) * .56, f = 1 - d / 460, t = 1 + r() ** 3 * 3.4;
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${t.toFixed(1)}" fill="${r() > .5 ? '#ffd84a' : '#fff0b0'}" fill-opacity="${(f * (.55 + r() * .45)).toFixed(2)}"/>`; }).join('');
+  const brilho = (x, y, e, o) => BR(x, y, e * 1.5, '#ffe27a', o * .55) + `<path transform="translate(${x} ${y}) scale(${e / 10})" d="M0 -10Q.7 -.7 10 0Q.7 .7 0 10Q-.7 .7 -10 0Q-.7 -.7 0 -10Z" fill="#fffbe6" fill-opacity="${o}"/>`;
+  return BR(0, 1350, 480, luz, .6) + BR(0, 1350, 230, '#d8f56a', .3) + po + brilho(92, 1262, 30, 1) + brilho(206, 1306, 19, .9) + brilho(48, 1188, 15, .8) + brilho(296, 1262, 11, .6); };
 // fundo da capa: verde (padrão) ou vermelho, com CAPA=vermelho node gerar.js
 const CAPA = process.env.CAPA !== 'vermelho' ? { bg: C.verde, esc: '#054a20', luz: '#7fdc3f', brilho: '#d8f56a', base: '#07602a', fim: '#043d1a' }
   : { bg: C.verm, esc: C.vermE, luz: '#ff6a3c', brilho: '#ffc233', base: '#8f0712', fim: '#6a020c' };
@@ -144,8 +150,7 @@ const slides = [
     SB(IMG('estrela', 60, 806, 200), 'sbl') + // estrela de glitter com rastro, atrás do trenó
     SB(IMG('lula-treno', 545, 964, 1040), 'foto') +
     `<defs><linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CAPA.base}" stop-opacity="0"/><stop offset="0.07" stop-color="${CAPA.base}" stop-opacity="0.06"/><stop offset="0.14" stop-color="${CAPA.base}" stop-opacity="0.22"/><stop offset="0.21" stop-color="${CAPA.base}" stop-opacity="0.5"/><stop offset="0.27" stop-color="${CAPA.base}" stop-opacity="0.78"/><stop offset="0.32" stop-color="${CAPA.base}" stop-opacity="0.94"/><stop offset="0.36" stop-color="${CAPA.base}" stop-opacity="1"/><stop offset="1" stop-color="${CAPA.fim}"/></linearGradient></defs><rect x="0" y="750" width="1080" height="600" fill="url(#base)"/>` +
-    // presentes no canto de baixo, com luz atrás e sombra no chão
-    BR(130, 1270, 250, CAPA.luz, .38) + chao(140, 1352, 165, 20, CAPA.fim) + SB(IMG('presentes', 136, 1362, 236), 'sbl') +
+    luzes(CAPA.luz) +
     // primeiro plano em movimento: segunda estrela, espelhada (entre o trenó e a frase), e galho
     SB(`<g transform="translate(1006 0) scale(-1 1)">${IMG('estrela', 0, 985, 176)}</g>`, 'sbl') +
     SB(IMG('galho-nitido', 62, 1030, 280), 'sbl') + // galho nítido, à esquerda, entre o trenó e a frase
