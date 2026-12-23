@@ -1,8 +1,11 @@
-// Gera os 7 slides (1080x1350). Uso: node gerar.js  (fontes Anton e Sora instaladas)
+// Gera os 7 slides (1080x1350). Uso: node gerar.js  (fontes instaladas: Tusker Grotesk, se houver; senão Big Shoulders Display 900; e Sora)
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const C = { verm:'#e0161d', vermE:'#8f0710', azul:'#1565e0', azulE:'#0a2f86', verde:'#17a63a', verdeE:'#07602a', ouro:'#ffcf1a', ouroE:'#e07a00',
   creme:'#fff3da', cremeE:'#e3a76a', roxo:'#5b1fa8', roxoE:'#2b0a5e', rosa:'#ff4fa3', rosaE:'#b80f6b', ciano:'#63dcf5', cianoE:'#1583c4', tinta:'#2a0a2e', marrom:'#a3562a', marromE:'#5a2410' };
+const TIT = "'Tusker Grotesk','Big Shoulders Display'"; // títulos: usa a Tusker assim que ela estiver instalada
 let id = 0;
+// ilustrações geradas no Canva, já recortadas: centro x, base y, largura
+const IMG = (n, cx, base, w) => { const f = fs.readFileSync(path.join(__dirname, 'ilustracoes', n + '.png')), h = w * f.readUInt32BE(20) / f.readUInt32BE(16); return `<image href="data:image/png;base64,${f.toString('base64')}" x="${cx - w / 2}" y="${base - h}" width="${w}" height="${h}"/>`; };
 // S: forma chapada + sombra granulada (ang = direção para onde a sombra cresce) + luz granulada opcional
 function S(el, base, dark, ang = 45, luz = null, forca = 1, ini = .25) {
   const g = 'g' + (++id), r = ang * Math.PI / 180, x = Math.cos(r) / 2, y = Math.sin(r) / 2;
@@ -15,7 +18,7 @@ const R = (x, y, w, h, r = 0) => `rect x="${x}" y="${y}" width="${w}" height="${
 const E = (x, y, a, b = a) => `ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}"`;
 const P = d => `path d="${d}"`;
 const G = (x, y, s, rot, c) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${c}</g>`;
-const T = (x, y, s, c, t, f = 'Anton', extra = '') => `<text x="${x}" y="${y}" font-family="${f}" font-size="${s}" fill="${c}" text-anchor="middle" ${extra}>${t}</text>`;
+const T = (x, y, s, c, t, f = TIT, extra = '') => `<text x="${x}" y="${y}" font-family="${f}" font-weight="900" font-size="${s}" fill="${c}" text-anchor="middle" ${extra}>${t}</text>`;
 const chao = (x, y, a, b, c) => { const g = 'c' + (++id); return `<defs><radialGradient id="${g}"><stop offset=".2" stop-color="${c}" stop-opacity=".95"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs><ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="url(#${g})" filter="url(#grao)"/>`; };
 
 const laco = (c = C.ouro, e = C.ouroE) =>
@@ -83,8 +86,8 @@ const fita = (d1, d2, a = 0, b = 1080) => { const p = (o) => `M${a - 5} ${Y + o}
   const g = 'f' + (++id); return `<path d="${p(0)}" fill="none" stroke="${C.ouro}" stroke-width="46"/><defs><linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="${a}" y1="0" x2="${(a + b) / 2}" y2="0" spreadMethod="reflect"><stop offset="0" stop-color="${C.ouroE}" stop-opacity="0"/><stop offset=".6" stop-color="${C.ouroE}" stop-opacity=".9"/><stop offset="1" stop-color="${C.ouroE}" stop-opacity=".1"/></linearGradient></defs><path d="${p(0)}" fill="none" stroke="url(#${g})" stroke-width="46" filter="url(#grao)"/>`; };
 
 const fitaLivre = d => { const g = 'f' + (++id); return `<defs><linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="270" y2="0" spreadMethod="reflect"><stop offset="0" stop-color="${C.ouroE}" stop-opacity="0"/><stop offset="1" stop-color="${C.ouroE}" stop-opacity=".85"/></linearGradient></defs><path d="${d}" fill="none" stroke="${C.ouro}" stroke-width="46"/><path d="${d}" fill="none" stroke="url(#${g})" stroke-width="46" filter="url(#grao)"/>`; };
-const etiqueta = (n) => G(84, 84, 1, 0, S(P('M0 38L34 0H330Q344 0 344 14V62Q344 76 330 76H34Z'), C.ouro, C.ouroE, 20, null, .8, .5) + `<circle cx="36" cy="38" r="10" fill="${C.tinta}"/>` + `<text x="62" y="53" font-family="Anton" font-size="41" fill="${C.tinta}" letter-spacing="1">PRESENTE ${n} DE 5</text>`);
-const titulo = (ls, tam, cor2 = C.ouro, y0 = 200) => { let y = y0; return ls.map((l, i) => { const s = tam[i]; y += s * 1.0; const t = `<text x="80" y="${y}" font-family="Anton" font-size="${s}" fill="${i === ls.length - 1 ? cor2 : '#fff'}">${l}</text>`; y += s * .13; return t; }).join(''); };
+const etiqueta = (n) => G(84, 84, 1, 0, S(P('M0 38L34 0H330Q344 0 344 14V62Q344 76 330 76H34Z'), C.ouro, C.ouroE, 20, null, .8, .5) + `<circle cx="36" cy="38" r="10" fill="${C.tinta}"/>` + `<text x="62" y="53" font-family="${TIT}" font-weight="900" font-size="41" fill="${C.tinta}" letter-spacing="1">PRESENTE ${n} DE 5</text>`);
+const titulo = (ls, tam, cor2 = C.ouro, y0 = 200) => { let y = y0; return ls.map((l, i) => { const s = tam[i]; y += s * 1.0; const t = `<text class="t" x="80" y="${y}" font-family="${TIT}" font-weight="900" font-size="${s}" fill="${i === ls.length - 1 ? cor2 : '#fff'}">${l}</text>`; y += s * .13; return t; }).join(''); };
 const texto = (ls, nota, y = 1150) => ls.map((l, i) => `<text x="80" y="${y + i * 50}" font-family="Sora" font-weight="600" font-size="37" fill="#fff">${l}</text>`).join('') + (nota ? `<text x="80" y="${y + ls.length * 50 + 14}" font-family="Sora" font-weight="600" font-size="25" fill="#fff" opacity=".85">${nota}</text>` : '');
 
 const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, '../../imagens/logo_pt_alagoas_maceio.png')).toString('base64');
@@ -101,13 +104,10 @@ const b = t => `<tspan class="b">${t}</tspan>`;
 const slides = [
   // CAPA
   pagina(C.verm, C.vermE, '#ff6a3c',
-    titulo(['5 PRESENTES'], [195], C.ouro, 55) + `<text x="82" y="372" font-family="Anton" font-size="75" fill="#fff">DO GOVERNO LULA PRA</text><text x="82" y="462" font-family="Anton" font-size="75" fill="#fff">CLASSE TRABALHADORA EM 2026</text>` +
-    fitaLivre('M860 1010C960 1010 960 855 1085 800') + chao(420, 1262, 420, 46, C.vermE) + chao(870, 1262, 210, 36, C.vermE) +
-    G(195, 790, .68, -13, contracheque()) + G(615, 765, .6, 11, celular()) + G(412, 720, .62, -2, calendario()) + G(215, 960, .5, -9, botijao()) + G(480, 925, .72, 8, body()) +
-    G(400, 960, 1, 0, caixa(580, 300, C.roxo, C.roxoE, '#a43fe0')) + S(R(90, 940, 620, 60, 12), C.roxo, C.roxoE, 60) + S(R(348, 940, 104, 60), C.ouro, C.ouroE, 60) +
-    G(870, 1060, 1, 0, caixa(270, 200, C.verde, C.verdeE, '#8fe04a') + tampa(270, C.verde, C.verdeE) + G(0, -70, .62, 0, laco())) +
-    `<circle cx="870" cy="1165" r="66" fill="${C.creme}"/>` + T(870, 1203, 104, C.verm, '+1') +
-    T(875, 632, 58, '#fff', 'E TEM UM') + T(875, 768, 136, C.ouro, 'PLUS') + T(875, 838, 58, '#fff', 'NO FINAL')),
+    titulo(['5 PRESENTES'], [242], C.ouro, 8) + `<text class="t" x="82" y="356" font-family="${TIT}" font-weight="900" font-size="86" fill="#fff">DO GOVERNO LULA PRA</text><text class="t" x="82" y="450" font-family="${TIT}" font-weight="900" font-size="86" fill="#fff">CLASSE TRABALHADORA EM 2026</text>` +
+    fitaLivre('M500 860C700 700 900 900 1085 800') + chao(450, 1258, 430, 46, C.vermE) + IMG('caixa', 430, 1258, 640) +
+    G(868, 900, 1, 7, S(P('M-48 -48H48L165 45V250Q165 272 143 272H-143Q-165 272 -165 250V45Z'), C.verde, C.verdeE, 45, '#8fe04a') + `<circle r="17" fill="${C.vermE}"/>` + T(0, 98, 62, '#fff', 'E TEM UM') + T(0, 194, 116, C.ouro, 'PLUS') + T(0, 250, 60, '#fff', 'NO FINAL')) +
+    `<path d="M466 700C600 700 800 760 868 900" fill="none" stroke="${C.creme}" stroke-width="7" stroke-linecap="round"/>`),
   // 1
   pagina(C.azul, C.azulE, '#4fa8ff', etiqueta(1) + titulo(['FIM DA', 'ESCALA 6X1'], [120, 190], C.ouro, 175) + fita(-90, 90) + G(905, 705, 1, 0, sol(84)) + chao(540, 1070, 480, 36, C.azulE) + G(170, 770, 1, -4, coqueiro()) + G(545, 830, 1, -3, calendario()) + G(860, 1024, .95, 8, capacete()) +
     texto([`Agora são ${b('duas folgas por semana')}, sem cortar`, 'salário. A jornada máxima caiu pra 42 horas', 'e chega a 40 em dezembro de 2027.'], 'Emenda Constitucional 141/2026.')),
@@ -118,20 +118,19 @@ const slides = [
   pagina(C.verde, C.verdeE, '#7fdc3f', etiqueta(3) + titulo(['IMPOSTO DE RENDA', 'ZERO ATÉ R$ 5 MIL'], [112, 132], C.ouro, 175) + fita(-90, 90) + chao(540, 1080, 420, 36, C.verdeE) + G(540, 800, 1.08, -5, contracheque()) + G(205, 1000, 1.15, -10, moeda(80)) + G(880, 960, 1.35, 12, moeda(80)) + G(780, 1045, .9, -8, moeda(70)) + G(870, 620, .8, 18, moeda(64)) + G(160, 640, .65, -18, moeda(64)) +
     texto([`Quem ganha ${b('até R$ 5 mil por mês')} parou de`, 'pagar em janeiro. Quem ganha até R$ 7.350', 'paga menos.'], 'Lei 15.270/2025, valendo desde janeiro de 2026.')),
   // 4
-  pagina('#f26a12', '#a52a05', '#ffb02e', etiqueta(4) + titulo(['BOTIJÃO', 'DE GRAÇA'], [120, 175], '#fff6b0', 175) + fita(-90, 90) + chao(540, 1085, 460, 36, '#8a1f05') + G(350, 845, .95, 0, botijao()) + G(350, 855, .885, 0, S(R(-200, -22, 400, 44), C.ouro, C.ouroE, 0) + laco()) + G(790, 1015, .7, 0, chama()) + G(695, 1025, .58, 0, chama()) + G(885, 1025, .58, 0, chama()) + G(790, 835, 1, 0, panela()) +
+  pagina('#f26a12', '#a52a05', '#ffb02e', etiqueta(4) + titulo(['BOTIJÃO', 'DE GRAÇA'], [120, 175], '#fff6b0', 175) + fita(-90, 90) + chao(540, 1085, 460, 36, '#8a1f05') + IMG('botijao', 345, 1088, 405) + G(790, 1015, .7, 0, chama()) + G(695, 1025, .58, 0, chama()) + G(885, 1025, .58, 0, chama()) + G(790, 835, 1, 0, panela()) +
     texto(['O Gás do Povo garante a recarga gratuita', `pra cerca de ${b('15 milhões de famílias')}`, 'de baixa renda.'], 'Botijão de 13 kg, pra famílias do CadÚnico dentro das regras do programa.').replace('class="b"', 'font-weight="800" fill="#fff6b0"')),
   // 5
-  pagina('#e0388c', '#8a0d52', '#ff8ac0', etiqueta(5) + titulo(['MAIS TEMPO', 'PRA SER PAI'], [120, 180], C.ouro, 175) + fitaLivre('M-5 802C90 758 130 692 260 692C450 692 620 712 780 692C920 675 930 870 1085 800') +
-    G(300, 868, .97, -1, camisa()) + G(622, 830, 1.12, 2, body()) + G(822, 778, .95, 0, meia()) + G(930, 822, .95, 6, meia()) +
-    [[205,700],[395,698],[556,706],[690,704],[822,696],[936,744]].map(([x, y]) => G(x, y, 1.15, 0, pregador())).join('') +
+  pagina('#e0388c', '#8a0d52', '#ff8ac0', etiqueta(5) + titulo(['MAIS TEMPO', 'PRA SER PAI'], [120, 180], C.ouro, 175) + fita(-90, 90) + IMG('pai', 545, 1112, 445) +
+    S(P('M0 1088Q540 1040 1080 1088V1350H0Z'), '#b81f6e', '#6d0840', 90) +
     texto([`A licença-paternidade passa de 5 pra ${b('10 dias')}`, `em janeiro, 15 em 2028 e ${b('20 dias em 2029')}.`, 'Quem trabalha também cuida.'], 'Lei 15.371/2026, sancionada por Lula em março.')),
   // PLUS
-  pagina(C.verm, C.vermE, '#ff6a3c', G(84, 70, 1, 0, S(R(0, 0, 458, 92, 16), C.verde, C.verdeE, 20) + `<text x="24" y="69" font-family="Anton" font-size="58" fill="#fff">+1: O PLUS DE 2027</text>`) + titulo(['CESTA BÁSICA COM', 'IMPOSTO FEDERAL ZERO'], [106, 106], C.ouro, 175) + fita(-90, 40, 0, 1080) + chao(540, 1064, 440, 36, C.vermE) +
-    G(288, 712, .98, -5, saco('ARROZ', C.azul, C.azulE)) + G(470, 690, 1.05, 2, saco('FEIJÃO', C.marrom, C.marromE)) + G(634, 715, 1, 3, leite()) + G(796, 715, .92, 6, saco('CAFÉ', C.verde, C.verdeE)) + G(410, 850, .8, -12, pao()) + G(650, 855, .8, 8, pao()) + G(540, 860, 1.05, 0, cesta()) + G(540, 910, .85, 0, laco()) +
-    texto([`A partir de ${b('1º de janeiro')}, arroz, feijão, leite,`, 'carne, café e pão ficam livres do novo', 'imposto federal. Comida mais leve no bolso.'], null, 1130) + `<text x="80" y="1310" font-family="Anton" font-size="44" fill="${C.ouro}">MANDA PRA QUEM TRABALHA</text><image href="${logo}" x="885" y="1240" width="125" height="87"/>`),
+  pagina(C.verm, C.vermE, '#ff6a3c', G(84, 70, 1, 0, S(R(0, 0, 458, 92, 16), C.verde, C.verdeE, 20) + `<text x="24" y="69" font-family="${TIT}" font-weight="900" font-size="58" fill="#fff">+1: O PLUS DE 2027</text>`) + titulo(['CESTA BÁSICA COM', 'IMPOSTO FEDERAL ZERO'], [106, 106], C.ouro, 175) + fita(-90, 40, 0, 1080) + chao(540, 1064, 440, 36, C.vermE) +
+    IMG('cesta', 540, 1072, 700) +
+    texto([`A partir de ${b('1º de janeiro')}, arroz, feijão, leite,`, 'carne, café e pão ficam livres do novo', 'imposto federal. Comida mais leve no bolso.'], null, 1130) + `<text x="80" y="1310" font-family="${TIT}" font-weight="900" font-size="44" fill="${C.ouro}">MANDA PRA QUEM TRABALHA</text><image href="${logo}" x="885" y="1240" width="125" height="87"/>`),
 ];
 (async () => { const br = await chromium.launch(); const p = await br.newPage({ viewport: { width: 1080, height: 1350 } });
-  for (let i = 0; i < slides.length; i++) { await p.setContent(slides[i]); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: path.join(__dirname, `slide-${i + 1}.png`) }); }
+  for (let i = 0; i < slides.length; i++) { await p.setContent(slides[i]); await p.evaluate(async () => { await document.fonts.ready; for (const t of document.querySelectorAll('text.t')) { const w = t.getComputedTextLength(); if (w > 920) t.setAttribute('font-size', t.getAttribute('font-size') * 920 / w); } }); await p.screenshot({ path: path.join(__dirname, `slide-${i + 1}.png`) }); }
   await p.setViewportSize({ width: 1720, height: 1110 });
   const im = slides.map((_, i) => `<img src="data:image/png;base64,${fs.readFileSync(path.join(__dirname, `slide-${i + 1}.png`)).toString('base64')}" width="420">`).join('');
   await p.setContent(`<style>*{margin:0}body{background:#222;display:flex;flex-wrap:wrap;gap:10px;padding:5px}</style>${im}`); await p.screenshot({ path: process.argv[2] || '/tmp/previa.png' }); await br.close(); })();
