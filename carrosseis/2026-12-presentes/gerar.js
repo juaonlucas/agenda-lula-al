@@ -141,12 +141,12 @@ const slides = [
     SB(G(172, 341, .78, -6, S(P('M-48 -48H48L150 45V250Q150 272 128 272H-128Q-150 272 -150 250V45Z'), C.creme, C.cremeE, 45) + `<circle r="17" fill="${C.verm}"/>` + T(0, 98, 60, C.verm, 'E TEM UM') + `<text x="0" y="188" font-family="G75" font-weight="900" font-size="112" fill="${C.verm}" text-anchor="middle">PLUS</text>` + T(0, 248, 58, C.verm, 'NO FINAL'))) +
     SB(IMG('estrela', 60, 806, 200), 'sbl') + // estrela de glitter com rastro, atrás do trenó
     SB(IMG('lula-treno', 545, 964, 1040), 'foto') +
-    `<defs><linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CAPA.base}" stop-opacity="0"/><stop offset=".08" stop-color="${CAPA.base}" stop-opacity=".2"/><stop offset=".16" stop-color="${CAPA.base}" stop-opacity=".68"/><stop offset=".23" stop-color="${CAPA.base}"/><stop offset="1" stop-color="${CAPA.fim}"/></linearGradient></defs><rect x="0" y="820" width="1080" height="530" fill="url(#base)"/>` +
+    `<defs><linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CAPA.base}" stop-opacity="0"/><stop offset="0.07" stop-color="${CAPA.base}" stop-opacity="0.06"/><stop offset="0.14" stop-color="${CAPA.base}" stop-opacity="0.22"/><stop offset="0.21" stop-color="${CAPA.base}" stop-opacity="0.5"/><stop offset="0.27" stop-color="${CAPA.base}" stop-opacity="0.78"/><stop offset="0.32" stop-color="${CAPA.base}" stop-opacity="0.94"/><stop offset="0.36" stop-color="${CAPA.base}" stop-opacity="1"/><stop offset="1" stop-color="${CAPA.fim}"/></linearGradient></defs><rect x="0" y="750" width="1080" height="600" fill="url(#base)"/>` +
     // primeiro plano em movimento: segunda estrela, espelhada (entre o trenó e a frase), e galho
     SB(`<g transform="translate(1006 0) scale(-1 1)">${IMG('estrela', 0, 985, 176)}</g>`, 'sbl') +
     SB(DF(2, IMG('galho', 1015, 456, 420)), 'sbl') +
     (L(1040, 74, '#fff', 'DO GOVERNO LULA PRA') + L(1112, 90, C.ouro, 'CLASSE TRABALHADORA EM 2026')).replaceAll('x="80"', 'x="540" text-anchor="middle"') +
-    `<image href="${logo}" x="410" y="1112" width="268" height="187"/>` + sobe(seta())),
+    `<image href="${logo}" x="434" y="1138" width="218" height="152"/>` + sobe(seta())),
   // 1
   pagina(C.azul, C.azulE, '#4fa8ff', sobe(BR(920, 690, 330, '#ffe680', .6) + etiqueta(1) + L(264, 100, '#fff', 'FIM DA') + L(490, 400, C.ouro, 'ESCALA 6X1', 'G50') + seta() + fita(-90, 90) + IMG('sol', 920, 826, 262) + chao(540, 1070, 480, 36, C.azulE) + SB(IMG('coqueiro', 166, 1084, 362)) + SB(G(552, 830, 1, -3, calendario())) + SB(IMG('capacete', 893, 1094, 285)) +
     texto([`Agora são ${b('duas folgas por semana')}, sem cortar`, 'salário. A jornada máxima caiu pra 42 horas', 'e chega a 40 em dezembro de 2027.'], 'Emenda Constitucional 141/2026.'))),
