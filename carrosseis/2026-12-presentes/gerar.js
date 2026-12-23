@@ -6,7 +6,7 @@ const TIT = 'Titulo'; // Big Shoulders Display Black
 const FACES = [['Titulo', 'titulo', 900], ['G50', 'gorda50', 900], ['G75', 'gorda75', 900], ['G125', 'gorda125', 900], ['Sora', 'texto600', 600], ['Sora', 'texto800', 800]]
   .map(([n, f, w]) => `@font-face{font-family:${n};font-weight:${w};src:url(data:font/ttf;base64,${fs.readFileSync(path.join(__dirname, 'fontes', f + '.ttf')).toString('base64')})}`).join('');
 // linha de título: g() troca para a fonte encorpada dentro da mesma linha
-const L = (y, tam, cor, t, f = TIT) => `<text class="t" x="80" y="${y}" font-family="${f}" font-weight="900" font-size="${tam}" fill="${cor}"${f === TIT ? '' : ' letter-spacing=".022em"'}>${t}</text>`;
+const L = (y, tam, cor, t, f = TIT) => `<text class="t" x="80" y="${y}" font-family="${f}" font-weight="900" font-size="${tam}" fill="${cor}"${f === TIT ? '' : ` letter-spacing="${{ G125: '-.058em', G75: '-.004em', G50: '.008em' }[f]}"`}>${t}</text>`;
 const seta = () => `<g transform="translate(934 1282)" fill="none" stroke="#fff" stroke-width="3.5"><rect x="-66" y="-29" width="132" height="58" rx="29"/><path d="M-26 0H25M10 -14L25 0L10 14" stroke-linejoin="round"/></g>`;
 let id = 0;
 // ilustrações geradas no Canva, já recortadas: centro x, base y, largura
@@ -117,7 +117,7 @@ const slides = [
   pagina(C.azul, C.azulE, '#4fa8ff', etiqueta(1) + L(264, 100, '#fff', 'FIM DA') + L(490, 400, C.ouro, 'ESCALA 6X1', 'G50') + seta() + fita(-90, 90) + G(905, 705, 1, 0, sol(84)) + chao(540, 1070, 480, 36, C.azulE) + G(170, 770, 1, -4, coqueiro()) + G(545, 830, 1, -3, calendario()) + G(860, 1024, .95, 8, capacete()) +
     texto([`Agora são ${b('duas folgas por semana')}, sem cortar`, 'salário. A jornada máxima caiu pra 42 horas', 'e chega a 40 em dezembro de 2027.'], 'Emenda Constitucional 141/2026.')),
   // 2
-  pagina(C.roxo, C.roxoE, '#a43fe0', etiqueta(2) + L(260, 96, '#fff', 'FIM DAS') + L(442, 240, C.ouro, 'BETS', 'G125') + seta() + fita(-90, 90) + chao(600, 1080, 380, 36, C.roxoE) + G(640, 770, 1, 8, celular()) + corrente(400, 640, 880, 960, 9) + corrente(880, 660, 400, 930, 9) + G(642, 800, 1.1, 0, cadeado()) + G(200, 960, 1, -12, moeda(78)) + G(300, 1030, .8, 14, moeda(70)) +
+  pagina(C.roxo, C.roxoE, '#a43fe0', etiqueta(2) + L(260, 96, '#fff', 'FIM DAS') + L(446, 252, C.ouro, 'BETS', 'G125').replace('x="80"', 'x="69"') + seta() + fita(-90, 90) + chao(600, 1080, 380, 36, C.roxoE) + G(640, 770, 1, 8, celular()) + corrente(400, 640, 880, 960, 9) + corrente(880, 660, 400, 930, 9) + G(642, 800, 1.1, 0, cadeado()) + G(200, 960, 1, -12, moeda(78)) + G(300, 1030, .8, 14, moeda(70)) +
     texto(['Lula assinou a medida provisória que', `${b('proíbe sites, apps e propaganda')} de aposta.`, 'Salário é pra casa, não pra cassino.'], 'MP 1.394/2026: já está valendo. Falta o Congresso votar.')),
   // 3
   pagina(C.verde, C.verdeE, '#7fdc3f', etiqueta(3) + L(280, 118, '#fff', 'IMPOSTO DE RENDA') + L(440, 188, C.ouro, `<tspan font-family="G75">ZERO</tspan><tspan font-size="118" dx="24">ATÉ R$ 5 MIL</tspan>`) + seta() + fita(-90, 90) + chao(540, 1080, 420, 36, C.verdeE) + G(540, 800, 1.08, -5, contracheque()) + G(205, 1000, 1.15, -10, moeda(80)) + G(880, 960, 1.35, 12, moeda(80)) + G(780, 1045, .9, -8, moeda(70)) + G(870, 620, .8, 18, moeda(64)) + G(160, 640, .65, -18, moeda(64)) +
@@ -135,7 +135,11 @@ const slides = [
     texto([`A partir de ${b('1º de janeiro')}, arroz, feijão, leite,`, 'carne, café e pão ficam livres do novo', 'imposto federal. Comida mais leve no bolso.'], null, 1130) + `<text x="80" y="1310" font-family="${TIT}" font-weight="900" font-size="44" fill="${C.ouro}">MANDA PRA QUEM TRABALHA</text><image href="${logo}" x="885" y="1240" width="125" height="87"/>`),
 ];
 (async () => { const br = await chromium.launch(); const p = await br.newPage({ viewport: { width: 1080, height: 1350 } });
-  for (let i = 0; i < slides.length; i++) { await p.setContent(slides[i]); await p.evaluate(async () => { await document.fonts.ready; for (const t of document.querySelectorAll('text.t')) { const w = t.getComputedTextLength(); if (w > 920) t.setAttribute('font-size', t.getAttribute('font-size') * 920 / w); } }); await p.screenshot({ path: path.join(__dirname, `slide-${i + 1}.png`) }); }
+  for (let i = 0; i < slides.length; i++) { await p.setContent(slides[i]); await p.evaluate(async () => { await document.fonts.ready; for (const t of document.querySelectorAll('text.t')) { const w = t.getComputedTextLength(); if (w > 920) t.setAttribute('font-size', t.getAttribute('font-size') * 920 / w); }
+    // entrelinha dos títulos: mesmo respiro (14px) entre a base de uma linha e o topo das maiúsculas da seguinte, a partir da última linha
+    const ls = [...document.querySelectorAll('text.t')], cx = document.createElement('canvas').getContext('2d');
+    const alt = t => { const e = t.querySelector('tspan') || t, f = getComputedStyle(e); cx.font = `900 ${f.fontSize} ${f.fontFamily}`; return cx.measureText('H').actualBoundingBoxAscent; };
+    for (let i = ls.length - 2; i >= 0; i--) ls[i].setAttribute('y', +ls[i + 1].getAttribute('y') - alt(ls[i + 1]) - 14); }); await p.screenshot({ path: path.join(__dirname, `slide-${i + 1}.png`) }); }
   await p.setViewportSize({ width: 1720, height: 1110 });
   const im = slides.map((_, i) => `<img src="data:image/png;base64,${fs.readFileSync(path.join(__dirname, `slide-${i + 1}.png`)).toString('base64')}" width="420">`).join('');
   await p.setContent(`<style>*{margin:0}body{background:#222;display:flex;flex-wrap:wrap;gap:10px;padding:5px}</style>${im}`); await p.screenshot({ path: process.argv[2] || '/tmp/previa.png' }); await br.close(); })();
