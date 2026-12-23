@@ -126,19 +126,15 @@ const b = t => `<tspan class="b">${t}</tspan>`;
 const slides = [
   // CAPA
   pagina(C.verm, C.vermE, '#ff6a3c',
-    // planos da capa: raios e luz > presentes desfocados > presentes com sombra > título > Lula > caixa > confete
-    `<g fill="#ffb13c" opacity=".2" filter="url(#df5)">${Array.from({ length: 14 }, (_, i) => `<path d="M0 0L-95 -1300H95Z" transform="translate(690 560) rotate(${i * 360 / 14 + 8})"/>`).join('')}</g>` +
-    BR(690, 610, 560, '#ffc233', .95) +
-    DF(9, IMG('caixa-azul', 415, 800, 200) + IMG('caixa', 1035, 560, 190)) +
-    DF(2, SB(IMG('caixa-rosa', 385, 975, 235)) + SB(IMG('caixa-azul', 985, 850, 310))) + SB(IMG('caixa-verde', 138, 985, 330)) +
-    SB(`<text x="80" y="250" textLength="920" lengthAdjust="spacingAndGlyphs" font-family="G50" font-weight="900" font-size="272" fill="${C.ouro}">5 PRESENTES</text>`, 'sbt') +
+    // capa limpa: luz suave > dois presentes desfocados > título branco > Lula > caixa
+    BR(700, 640, 520, '#ff8a3c', .8) +
+    DF(5, IMG('caixa', 975, 850, 300)) + DF(5, SB(IMG('caixa', 335, 1000, 270))) +
+    SB(`<text x="70" y="340" textLength="262" lengthAdjust="spacingAndGlyphs" font-family="G125" font-weight="900" font-size="412" fill="#fff">5</text><text x="350" y="227" textLength="650" lengthAdjust="spacingAndGlyphs" font-family="${TIT}" font-weight="900" font-size="206" fill="#fff">PRESENTES</text>`, 'sbt') +
     SB(IMG('lula', 700, 1152, 762), 'foto') +
     `<defs><linearGradient id="somb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.roxoE}" stop-opacity="0"/><stop offset="1" stop-color="${C.roxoE}" stop-opacity=".5"/></linearGradient></defs><rect x="0" y="892" width="1080" height="62" fill="url(#somb)"/>` +
-    S(R(-20, 996, 1120, 384), C.roxo, C.roxoE, 80, '#a43fe0') + S(R(-40, 952, 1160, 76, 12), C.ouro, C.ouroE, 80, '#fff3a0') + G(196, 976, .62, 0, laco()) +
-    `<path d="M170 235C158 270 190 290 196 322" fill="none" stroke="${C.creme}" stroke-width="7" stroke-linecap="round"/>` +
-    SB(G(196, 332, .92, -5, S(P('M-48 -48H48L150 45V250Q150 272 128 272H-128Q-150 272 -150 250V45Z'), C.creme, C.cremeE, 45) + `<circle r="17" fill="${C.verm}"/>` + T(0, 98, 60, C.verm, 'E TEM UM') + `<text x="0" y="188" font-family="G75" font-weight="900" font-size="112" fill="${C.verm}" text-anchor="middle">PLUS</text>` + T(0, 248, 58, C.verm, 'NO FINAL'))) +
-    [[330,300,-20,0],[1030,330,40,0],[455,560,15,0],[430,330,60,2],[40,300,50,5],[395,470,-35,2],[1050,420,10,5]].map(([x, y, a, n], i) => { const f = `<rect x="-11" y="-7" width="22" height="14" rx="3" fill="${[C.ouro, C.verde, '#ff8ac0', C.creme][i % 4]}" transform="translate(${x} ${y}) rotate(${a})"/>`; return n ? DF(n, f) : f; }).join('') +
-    DF(9, G(1050, 930, 1.5, 25, `<rect x="-34" y="-20" width="68" height="40" rx="8" fill="${C.ouro}"/>`) + G(18, 905, 1.3, -30, `<rect x="-34" y="-20" width="68" height="40" rx="8" fill="#ff8ac0"/>`)) +
+    S(R(-20, 996, 1120, 384), C.roxo, C.roxoE, 80, '#a43fe0') + S(R(-40, 952, 1160, 76, 12), C.ouro, C.ouroE, 80, '#fff3a0') +
+    `<path d="M192 338C180 372 206 392 196 424" fill="none" stroke="${C.ouro}" stroke-width="6" stroke-linecap="round"/>` +
+    SB(G(196, 434, .82, -5, S(P('M-48 -48H48L150 45V250Q150 272 128 272H-128Q-150 272 -150 250V45Z'), C.creme, C.cremeE, 45) + `<circle r="17" fill="${C.verm}"/>` + T(0, 98, 60, C.verm, 'E TEM UM') + `<text x="0" y="188" font-family="G75" font-weight="900" font-size="112" fill="${C.verm}" text-anchor="middle">PLUS</text>` + T(0, 248, 58, C.verm, 'NO FINAL'))) +
     L(1124, 78, '#fff', 'DO GOVERNO LULA PRA') + L(1196, 90, C.ouro, 'CLASSE TRABALHADORA EM 2026') +
     `<image href="${logo}" x="76" y="1208" width="118" height="82"/>` + sobe(seta())),
   // 1
