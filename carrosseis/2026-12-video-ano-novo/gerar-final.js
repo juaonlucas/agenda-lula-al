@@ -51,9 +51,9 @@ const card = pagina('#f8f0e3', '#e6d2b4', '#ffffff',
     `<g filter="url(#tarja)"><g filter="url(#amassado)">${caixa(62, 132, 956, 132, verm, tx(478, 110, 106, '#fff', 'GRAVAÇÃO DO VÍDEO DE', 'text-anchor="middle" letter-spacing="-.004em"'))}</g></g>` +
     `<g filter="url(#tarja)"><g filter="url(#amassado)">${caixa(62, 70, 560, 62, vinho, tx(280, 46, 40, '#fff', 'CONVOCAÇÃO DA MILITÂNCIA DO PT', 'text-anchor="middle"'))}</g></g></g>` +
   // pessoas
-  `<g filter="url(#cena)">${img('militantes', 722, 1078, 740)}</g>` +
+  `<g filter="url(#cena)">${img('militantes', 746, 1078, 740)}</g>` +
   // convite
-  `<g transform="translate(192 772) rotate(-5)" font-family="Pincel" text-anchor="middle"><text font-size="50" fill="${vinho}">Vem cantar</text><text y="50" font-size="50" fill="${vinho}">com a gente</text><text y="130" font-size="74" fill="${verm}">Sem Medo</text><text y="194" font-size="60" fill="${verm}">de Ser Feliz</text></g>` +
+  `<g transform="translate(202 778) rotate(-5)" font-family="Pincel" text-anchor="middle"><g font-size="66" letter-spacing="-.055em" fill="${vinho}"><text>Vem cantar</text><text y="48">com a gente</text></g><g letter-spacing="-.065em" fill="${verm}"><text y="136" font-size="92">Sem Medo</text><text y="200" font-size="75">de Ser Feliz</text></g></g>` +
   // utilitários em caixas
   `<g transform="rotate(-2.5 540 1090)"><g filter="url(#tarja)"><g filter="url(#amassado)">` +
     caixa(80, 1116, 938, 92, vinho, `<g transform="translate(46 46)">${ICO.local(ouro)}</g>` + tx(86, 67, 60, '#fff', 'ASSOCIAÇÃO COMERCIAL') + `<path d="M640 20V72" stroke="#fff" stroke-width="2" opacity=".6"/><text font-family="Sora" font-weight="600" font-size="22" fill="#fff"><tspan x="662" y="40">Rua Sá e Albuquerque,</tspan><tspan x="662" y="68">467, Jaraguá</tspan></text>`) + `</g></g><g filter="url(#tarja)"><g filter="url(#amassado)">` +
