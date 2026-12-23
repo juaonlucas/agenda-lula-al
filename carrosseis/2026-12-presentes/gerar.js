@@ -109,10 +109,16 @@ const b = t => `<tspan class="b">${t}</tspan>`;
 const slides = [
   // CAPA
   pagina(C.verm, C.vermE, '#ff6a3c',
-    L(262, 400, C.ouro, '5 PRESENTES', 'G50') + L(360, 86, '#fff', 'DO GOVERNO LULA PRA') + L(450, 90, '#fff', 'CLASSE TRABALHADORA EM 2026') +
-    fitaLivre('M500 860C700 700 900 900 1085 800') + chao(425, 1172, 390, 42, C.vermE) + IMG('caixa', 420, 1172, 570) +
-    G(838, 850, .98, 7, S(P('M-48 -48H48L165 45V250Q165 272 143 272H-143Q-165 272 -165 250V45Z'), C.verde, C.verdeE, 45, '#8fe04a') + `<circle r="17" fill="${C.vermE}"/>` + T(0, 98, 62, '#fff', 'E TEM UM') + `<text x="0" y="190" font-family="G75" font-weight="900" font-size="114" fill="${C.ouro}" text-anchor="middle">PLUS</text>` + T(0, 250, 60, '#fff', 'NO FINAL')) +
-    `<path d="M452 676C590 676 775 720 838 850" fill="none" stroke="${C.creme}" stroke-width="7" stroke-linecap="round"/><image href="${logo}" x="72" y="1204" width="172" height="120"/>` + seta()),
+    // o Lula sai de dentro da caixa; o título principal fica fora do empilhamento automático (sem class "t")
+    S(E(700, 600, 385), C.verde, C.verdeE, 60, '#8fe04a') +
+    `<text x="80" y="250" textLength="920" lengthAdjust="spacingAndGlyphs" font-family="G50" font-weight="900" font-size="272" fill="${C.ouro}">5 PRESENTES</text>` +
+    IMG('lula', 700, 1152, 762) +
+    `<defs><linearGradient id="somb" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="${C.roxoE}" stop-opacity="0"/><stop offset="1" stop-color="${C.roxoE}" stop-opacity=".5"/></linearGradient><mask id="mlula" style="mask-type:alpha">${IMG('lula', 700, 1152, 762)}</mask></defs><g mask="url(#mlula)"><rect x="300" y="850" width="780" height="180" fill="url(#somb)" filter="url(#grao)"/></g>` +
+    S(R(-20, 1020, 1120, 360), C.roxo, C.roxoE, 80, '#a43fe0') + S(R(-40, 976, 1160, 76, 12), C.ouro, C.ouroE, 80, '#fff3a0') + G(196, 1000, .62, 0, laco()) +
+    `<path d="M170 235C150 330 190 380 196 452" fill="none" stroke="${C.creme}" stroke-width="7" stroke-linecap="round"/>` +
+    G(196, 462, .92, -5, S(P('M-48 -48H48L150 45V250Q150 272 128 272H-128Q-150 272 -150 250V45Z'), C.creme, C.cremeE, 45) + `<circle r="17" fill="${C.verm}"/>` + T(0, 98, 60, C.verm, 'E TEM UM') + `<text x="0" y="188" font-family="G75" font-weight="900" font-size="112" fill="${C.verm}" text-anchor="middle">PLUS</text>` + T(0, 248, 58, C.verm, 'NO FINAL')) +
+    L(1150, 78, '#fff', 'DO GOVERNO LULA PRA') + L(1222, 90, C.ouro, 'CLASSE TRABALHADORA EM 2026') +
+    `<image href="${logo}" x="76" y="1238" width="136" height="95"/>` + seta()),
   // 1
   pagina(C.azul, C.azulE, '#4fa8ff', etiqueta(1) + L(264, 100, '#fff', 'FIM DA') + L(490, 400, C.ouro, 'ESCALA 6X1', 'G50') + seta() + fita(-90, 90) + G(905, 705, 1, 0, sol(84)) + chao(540, 1070, 480, 36, C.azulE) + G(170, 770, 1, -4, coqueiro()) + G(545, 830, 1, -3, calendario()) + G(860, 1024, .95, 8, capacete()) +
     texto([`Agora são ${b('duas folgas por semana')}, sem cortar`, 'salário. A jornada máxima caiu pra 42 horas', 'e chega a 40 em dezembro de 2027.'], 'Emenda Constitucional 141/2026.')),
