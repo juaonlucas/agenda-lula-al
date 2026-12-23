@@ -58,7 +58,7 @@ const card = pagina('#0a86a8', '#0a86a8', '#0a86a8',
   `<g transform="translate(0 -32) rotate(-2.5 540 280)">` +
     `<g transform="translate(0 62)"><g filter="url(#tarja)"><g filter="url(#amassado)">${caixa(110, 212, 880, 250, ouro, `<text x="440" y="209" text-anchor="middle" font-family="G75" font-weight="900" font-size="226" fill="url(#gAno)">ANO NOVO</text>`)}</g></g></g>` +
     `<g filter="url(#tarja)"><g filter="url(#amassado)">${caixa(62, 142, 956, 132, verm, tx(478, 110, 106, '#fff', 'GRAVAÇÃO DO VÍDEO DE', 'text-anchor="middle" letter-spacing="-.004em"'))}</g></g>` +
-    `<g filter="url(#tarja)"><g filter="url(#amassado)">${caixa(62, 80, 560, 62, vinho, tx(280, 46, 40, '#fff', 'CONVOCAÇÃO DA MILITÂNCIA DO PT', 'text-anchor="middle"'))}</g></g></g>` +
+    `<g filter="url(#tarja)"><g filter="url(#amassado)">${caixa(62, 70, 448, 72, vinho, tx(224, 54, 50, '#fff', 'EI, SIMBORA CANTAR?', 'text-anchor="middle"'))}</g></g></g>` +
   // prédio por cima do título, com sombra
   `<g clip-path="url(#soTitulo)"><g filter="url(#sombraPredio)">${frente}</g>${frente}</g>` +
   // convite
