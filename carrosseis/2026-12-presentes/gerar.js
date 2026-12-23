@@ -123,21 +123,21 @@ const coracao = (c, e) => S(P('M0 90C-130 0 -82 -95 0 -40C82 -95 130 0 0 90Z'), 
 const folha = () => S(P('M0 0C50 -60 150 -60 215 10C190 0 175 6 165 18C150 2 135 4 122 18C108 2 92 4 80 16C60 4 30 6 0 0Z'), C.verde, C.verdeE, 60, '#8fe04a');
 const b = t => `<tspan class="b">${t}</tspan>`;
 
-// fundo da capa: vermelho (padrão) ou verde, com CAPA=verde node gerar.js
-const CAPA = process.env.CAPA === 'verde' ? { bg: C.verde, esc: '#054a20', luz: '#7fdc3f', brilho: '#d8f56a', base: '#07602a', fim: '#043d1a' }
+// fundo da capa: verde (padrão) ou vermelho, com CAPA=vermelho node gerar.js
+const CAPA = process.env.CAPA !== 'vermelho' ? { bg: C.verde, esc: '#054a20', luz: '#7fdc3f', brilho: '#d8f56a', base: '#07602a', fim: '#043d1a' }
   : { bg: C.verm, esc: C.vermE, luz: '#ff6a3c', brilho: '#ffc233', base: '#8f0712', fim: '#6a020c' };
 const slides = [
   // CAPA
   pagina(CAPA.bg, CAPA.esc, CAPA.luz,
     // cartaz centralizado: luz > fita do carrossel > título > etiqueta > Lula no trenó > base escura granulada > frase e logo
     BR(600, 600, 600, CAPA.brilho, .9) + sobe(fita(-90, 90)) +
-    SB(`<text x="72" y="236" textLength="190" lengthAdjust="spacingAndGlyphs" font-family="G125" font-weight="900" font-size="256" fill="#fff">5</text><text x="286" y="236" textLength="714" lengthAdjust="spacingAndGlyphs" font-family="${TIT}" font-weight="900" font-size="217" fill="#fff">PRESENTES</text>`, 'sbt') +
-    `<path d="M186 230C174 262 200 285 192 318" fill="none" stroke="${C.ouro}" stroke-width="6" stroke-linecap="round"/>` +
-    SB(G(192, 328, .86, -6, S(P('M-48 -48H48L150 45V250Q150 272 128 272H-128Q-150 272 -150 250V45Z'), C.creme, C.cremeE, 45) + `<circle r="17" fill="${C.verm}"/>` + T(0, 98, 60, C.verm, 'E TEM UM') + `<text x="0" y="188" font-family="G75" font-weight="900" font-size="112" fill="${C.verm}" text-anchor="middle">PLUS</text>` + T(0, 248, 58, C.verm, 'NO FINAL'))) +
-    SB(IMG('lula-treno', 545, 978, 1040), 'foto') +
-    `<defs><linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CAPA.base}" stop-opacity="0"/><stop offset=".1" stop-color="${CAPA.base}"/><stop offset="1" stop-color="${CAPA.fim}"/></linearGradient><linearGradient id="baseg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CAPA.base}" stop-opacity="0"/><stop offset="1" stop-color="${CAPA.base}"/></linearGradient></defs><rect x="0" y="908" width="1080" height="84" fill="url(#baseg)" filter="url(#grao)"/><rect x="0" y="938" width="1080" height="412" fill="url(#base)"/>` +
-    (L(1064, 74, '#fff', 'DO GOVERNO LULA PRA') + L(1136, 90, C.ouro, 'CLASSE TRABALHADORA EM 2026')).replaceAll('x="80"', 'x="540" text-anchor="middle"') +
-    `<image href="${logo}" x="425" y="1138" width="236" height="165"/>` + sobe(seta())),
+    SB(`<text x="73" y="204" font-family="G125" font-weight="900" font-size="209" fill="#fff">5</text><text x="276" y="204" font-family="${TIT}" font-weight="900" font-size="177" fill="#fff">PRESENTES</text>`, 'sbt') +
+    `<path d="M176 200C164 232 190 252 182 284" fill="none" stroke="${C.ouro}" stroke-width="6" stroke-linecap="round"/>` +
+    SB(G(182, 294, .86, -6, S(P('M-48 -48H48L150 45V250Q150 272 128 272H-128Q-150 272 -150 250V45Z'), C.creme, C.cremeE, 45) + `<circle r="17" fill="${C.verm}"/>` + T(0, 98, 60, C.verm, 'E TEM UM') + `<text x="0" y="188" font-family="G75" font-weight="900" font-size="112" fill="${C.verm}" text-anchor="middle">PLUS</text>` + T(0, 248, 58, C.verm, 'NO FINAL'))) +
+    SB(IMG('lula-treno', 545, 948, 1040), 'foto') +
+    `<defs><linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CAPA.base}" stop-opacity="0"/><stop offset=".1" stop-color="${CAPA.base}"/><stop offset="1" stop-color="${CAPA.fim}"/></linearGradient><linearGradient id="baseg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CAPA.base}" stop-opacity="0"/><stop offset="1" stop-color="${CAPA.base}"/></linearGradient></defs><rect x="0" y="878" width="1080" height="84" fill="url(#baseg)" filter="url(#grao)"/><rect x="0" y="908" width="1080" height="442" fill="url(#base)"/>` +
+    (L(1040, 74, '#fff', 'DO GOVERNO LULA PRA') + L(1112, 90, C.ouro, 'CLASSE TRABALHADORA EM 2026')).replaceAll('x="80"', 'x="540" text-anchor="middle"') +
+    `<image href="${logo}" x="410" y="1112" width="268" height="187"/>` + sobe(seta())),
   // 1
   pagina(C.azul, C.azulE, '#4fa8ff', sobe(BR(920, 690, 330, '#ffe680', .6) + etiqueta(1) + L(264, 100, '#fff', 'FIM DA') + L(490, 400, C.ouro, 'ESCALA 6X1', 'G50') + seta() + fita(-90, 90) + IMG('sol', 920, 826, 262) + chao(540, 1070, 480, 36, C.azulE) + SB(IMG('coqueiro', 166, 1084, 362)) + SB(G(552, 830, 1, -3, calendario())) + SB(IMG('capacete', 893, 1094, 285)) +
     texto([`Agora são ${b('duas folgas por semana')}, sem cortar`, 'salário. A jornada máxima caiu pra 42 horas', 'e chega a 40 em dezembro de 2027.'], 'Emenda Constitucional 141/2026.'))),
