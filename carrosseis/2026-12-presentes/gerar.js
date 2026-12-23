@@ -126,10 +126,10 @@ const b = t => `<tspan class="b">${t}</tspan>`;
 
 // título da capa: "5" gordo e maior, "PRESENTES" mais fino; itálico, subindo, cada um com seu bloco 3D
 const bloco3d = (x, y, tam, fonte, txt, cor, prof, esp = 0) => { const t = (d, f, c = '') => `<text x="${x + d}" y="${y + d}" font-family="${fonte}" font-weight="900" font-size="${tam}" letter-spacing="${esp}em" fill="${f}" ${c}>${txt}</text>`;
-  const fio = 'stroke="#2e2b2b" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke"', camadas = Array.from({ length: prof }, (_, i) => prof - i);
+  const fio = 'stroke="#2e2b2b" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke"', camadas = Array.from({ length: prof }, (_, i) => prof - i);
   // contorno grafite fino: em volta do bloco inteiro e da face branca
   return camadas.map(d => t(d, cor, fio)).join('') + camadas.map(d => t(d, cor)).join('') + t(0, '#fff', fio); };
-const titulo3d = (x, y) => `<g transform="translate(${x} ${y}) rotate(-4) skewX(-9)">${bloco3d(0, 26, 345, 'G75', '5', C.verm, 14)}${bloco3d(207, 0, 174, TIT, 'PRESENTES', '#e09a00', 11, .012)}</g>`;
+const titulo3d = (x, y) => `<g transform="translate(${x} ${y}) rotate(-4) skewX(-9)">${bloco3d(0, 26, 345, 'G75', '5', C.verm, 14)}${bloco3d(209, 1, 181, TIT, 'PRESENTES', '#e09a00', 11, -.016)}</g>`;
 // fundo da capa: verde (padrão) ou vermelho, com CAPA=vermelho node gerar.js
 const CAPA = process.env.CAPA !== 'vermelho' ? { bg: C.verde, esc: '#054a20', luz: '#7fdc3f', brilho: '#d8f56a', base: '#07602a', fim: '#043d1a' }
   : { bg: C.verm, esc: C.vermE, luz: '#ff6a3c', brilho: '#ffc233', base: '#8f0712', fim: '#6a020c' };
