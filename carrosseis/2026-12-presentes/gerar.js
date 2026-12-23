@@ -127,7 +127,7 @@ const slides = [
     texto([`A licença-paternidade passa de 5 pra ${b('10 dias')}`, `em janeiro, 15 em 2028 e ${b('20 dias em 2029')}.`, 'Quem trabalha também cuida.'], 'Lei 15.371/2026, sancionada por Lula em março.')),
   // PLUS
   pagina(C.verm, C.vermE, '#ff6a3c', G(84, 70, 1, 0, S(R(0, 0, 458, 92, 16), C.verde, C.verdeE, 20) + `<text x="24" y="69" font-family="Anton" font-size="58" fill="#fff">+1: O PLUS DE 2027</text>`) + titulo(['CESTA BÁSICA COM', 'IMPOSTO FEDERAL ZERO'], [106, 106], C.ouro, 175) + fita(-90, 40, 0, 1080) + chao(540, 1064, 440, 36, C.vermE) +
-    G(290, 735, 1, -7, saco('ARROZ', C.azul, C.azulE)) + G(470, 690, 1.05, 2, saco('FEIJÃO', C.marrom, C.marromE)) + G(634, 715, 1, 3, leite()) + G(796, 715, .92, 6, saco('CAFÉ', C.verde, C.verdeE)) + G(410, 850, .8, -12, pao()) + G(650, 855, .8, 8, pao()) + G(540, 860, 1.05, 0, cesta()) + G(540, 910, .85, 0, laco()) +
+    G(288, 712, .98, -5, saco('ARROZ', C.azul, C.azulE)) + G(470, 690, 1.05, 2, saco('FEIJÃO', C.marrom, C.marromE)) + G(634, 715, 1, 3, leite()) + G(796, 715, .92, 6, saco('CAFÉ', C.verde, C.verdeE)) + G(410, 850, .8, -12, pao()) + G(650, 855, .8, 8, pao()) + G(540, 860, 1.05, 0, cesta()) + G(540, 910, .85, 0, laco()) +
     texto([`A partir de ${b('1º de janeiro')}, arroz, feijão, leite,`, 'carne, café e pão ficam livres do novo', 'imposto federal. Comida mais leve no bolso.'], null, 1130) + `<text x="80" y="1310" font-family="Anton" font-size="44" fill="${C.ouro}">MANDA PRA QUEM TRABALHA</text><image href="${logo}" x="885" y="1240" width="125" height="87"/>`),
 ];
 (async () => { const br = await chromium.launch(); const p = await br.newPage({ viewport: { width: 1080, height: 1350 } });
