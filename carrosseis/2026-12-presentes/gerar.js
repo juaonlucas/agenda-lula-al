@@ -144,6 +144,7 @@ const slides = [
     `<defs><linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CAPA.base}" stop-opacity="0"/><stop offset="0.07" stop-color="${CAPA.base}" stop-opacity="0.06"/><stop offset="0.14" stop-color="${CAPA.base}" stop-opacity="0.22"/><stop offset="0.21" stop-color="${CAPA.base}" stop-opacity="0.5"/><stop offset="0.27" stop-color="${CAPA.base}" stop-opacity="0.78"/><stop offset="0.32" stop-color="${CAPA.base}" stop-opacity="0.94"/><stop offset="0.36" stop-color="${CAPA.base}" stop-opacity="1"/><stop offset="1" stop-color="${CAPA.fim}"/></linearGradient></defs><rect x="0" y="750" width="1080" height="600" fill="url(#base)"/>` +
     // primeiro plano em movimento: segunda estrela, espelhada (entre o trenó e a frase), e galho
     SB(`<g transform="translate(1006 0) scale(-1 1)">${IMG('estrela', 0, 985, 176)}</g>`, 'sbl') +
+    SB(IMG('galho-nitido', 62, 1030, 280), 'sbl') + // galho nítido, à esquerda, entre o trenó e a frase
     SB(DF(2, IMG('galho', 1015, 456, 420)), 'sbl') +
     (L(1040, 74, '#fff', 'DO GOVERNO LULA PRA') + L(1112, 90, C.ouro, 'CLASSE TRABALHADORA EM 2026')).replaceAll('x="80"', 'x="540" text-anchor="middle"') +
     `<image href="${logo}" x="434" y="1138" width="218" height="152"/>` + sobe(seta())),
