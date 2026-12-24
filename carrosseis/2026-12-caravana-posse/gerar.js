@@ -19,6 +19,27 @@ const IC = {
 const icone = (n, x, y, tam) => `<g transform="translate(${x} ${y}) scale(${tam / 24})" fill="none" stroke="${am}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</g>`;
 const item = (x, ic, t, a, b = '') => icone(ic, x, 992, 54) + tx(x + 68, 1015, 34, '#fff', t) + so(x + 68, 1042, 20.5, '#ffe9dc', a) + (b ? so(x + 68, 1066, 20.5, '#ffe9dc', b) : '');
 const mao = `@font-face{font-family:Mao;src:url(data:font/woff;base64,${fs.readFileSync(path.join(__dirname, 'manuscrita.woff')).toString('base64')})}`;
+// linha orgânica que entra no A e sai do s: [x, y, espessura], curva suave com largura variável
+const ENTRA = [[-60, 268, 7], [0, 296, 8], [62, 317, 8.5], [130, 321, 8], [184, 309, 6.8], [209, 291, 6], [204, 273, 5.8], [187, 270, 6], [173, 283, 7], [176, 304, 8.2], [202, 318, 8.6], [250, 315, 8], [335, 291, 6.4], [425, 278, 6.5], [510, 286, 8.3], [572, 286.5, 9], [602, 280, 9.6], [622, 279.5, 9]];
+const SAI = [[908, 296, 8], [926, 296.5, 9.4], [950, 291, 9.4], [985, 268, 7.5], [1022, 254, 6.5], [1058, 262, 7.5], [1120, 292, 8.5]];
+const linha = (P) => {
+  const cr = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3);
+  const pts = [];
+  for (let i = 0; i < P.length - 1; i++) for (let k = 0; k < 24; k++) {
+    const q = [P[Math.max(i - 1, 0)], P[i], P[i + 1], P[Math.min(i + 2, P.length - 1)]];
+    pts.push([0, 1, 2].map((j) => cr(q[0][j], q[1][j], q[2][j], q[3][j], k / 24)));
+  }
+  pts.push(P[P.length - 1]);
+  // um círculo por ponto + quadriláteros entre eles: sem falhas nem no laço
+  let d = '';
+  pts.forEach(([x, y, w], i) => {
+    const R = w / 2; d += `M${(x - R).toFixed(2)} ${y.toFixed(2)}a${R} ${R} 0 1 1 ${w} 0a${R} ${R} 0 1 1 ${-w} 0Z`;
+    if (!i) return;
+    const [a, b, v] = pts[i - 1], L = Math.hypot(x - a, y - b) || 1, nx = -(y - b) / L, ny = (x - a) / L;
+    d += `M${a + nx * v / 2} ${b + ny * v / 2}L${a - nx * v / 2} ${b - ny * v / 2}L${x - nx * R} ${y - ny * R}L${x + nx * R} ${y + ny * R}Z`;
+  });
+  return d;
+};
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350"><defs><style>${FACES}${mao}</style>
   <linearGradient id="v" x1="0" x2="1"><stop offset="0" stop-color="#c50d16"/><stop offset="1" stop-color="#ee2a2c"/></linearGradient>
   <linearGradient id="o" x1="0" x2="1"><stop offset="0" stop-color="#ffc400"/><stop offset="1" stop-color="#ffdb2e"/></linearGradient>
@@ -28,7 +49,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" 
   <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a4f8f" stop-opacity=".45"/><stop offset="1" stop-color="#0a4f8f" stop-opacity="0"/></linearGradient>
   <linearGradient id="chao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d030b" stop-opacity="0"/><stop offset=".12" stop-color="#6d030b" stop-opacity=".45"/><stop offset=".26" stop-color="#6d030b" stop-opacity=".97"/><stop offset=".32" stop-color="#6d030b"/><stop offset="1" stop-color="#50020a"/></linearGradient>
   <filter id="sb" x="-10%" y="-30%" width="120%" height="180%"><feDropShadow dy="8" stdDeviation="8" flood-color="#200003" flood-opacity=".42"/></filter>
-  <filter id="sm" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dy="4" stdDeviation="5" flood-color="#0b2a4a" flood-opacity=".9"/></filter>
+  <filter id="sm" filterUnits="userSpaceOnUse" x="-60" y="180" width="1200" height="220"><feDropShadow dy="4" stdDeviation="5" flood-color="#0b2a4a" flood-opacity=".9"/></filter>
   <filter id="papel" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".018 .035" numOctaves="4" seed="3"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="2.4" intercept="-.7"/><feFuncG type="linear" slope="2.4" intercept="-.7"/><feFuncB type="linear" slope="2.4" intercept="-.7"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer></filter></defs>
   <rect width="1080" height="1350" fill="#5a020a"/>
   <image href="${foto}" x="0" y="-112" width="1080" height="1350"/>
@@ -38,7 +59,10 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" 
     ${tarja(120, 122, 860, 158, 'url(#to)', tx(430, 136, 158, 'url(#tl)', 'POSSE DO LULA', 'G75', m + ' textLength="800" lengthAdjust="spacingAndGlyphs"'))}
     ${tarja(84, 26, 480, 108, 'url(#tv)', tx(240, 92, 106, '#fff', 'CARAVANA', TIT, m))}
     ${tarja(550, 60, 300, 66, '#5a020a', tx(150, 48, 42, '#fff', 'BRASÍLIA, 5/1', TIT, m))}
-    <text x="1000" y="374" text-anchor="end" font-family="Mao" font-size="112" fill="#fff" filter="url(#sm)">Alagoas</text>
+  </g>
+  <g filter="url(#sm)" fill="#fff">
+    <g transform="translate(75.6 -4) scale(.86) rotate(-2.6 540 160)"><text x="1000" y="374" text-anchor="end" font-family="Mao" font-size="112">Alagoas</text></g>
+    <path d="${linha(ENTRA)}"/><path d="${linha(SAI)}"/>
   </g>
   <g transform="translate(0 -10) rotate(-2.6 540 870)">
     ${tarja(-40, 822, 800, 82, 'url(#v)', tx(110, 62, 57, '#fff', 'SAÍDA: DOMINGO, 3 DE JANEIRO', TIT, 'textLength="650" lengthAdjust="spacingAndGlyphs"'))}
