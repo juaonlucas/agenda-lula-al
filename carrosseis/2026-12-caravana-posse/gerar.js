@@ -18,7 +18,8 @@ const IC = {
   proibido: '<circle cx="12" cy="12" r="10.3"/><path d="M4.8 4.8l14.4 14.4"/><path d="M10.7 5.2h2.6v2.6l1.7 2.4v6.9a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-6.9l1.7-2.4Z"/>' };
 const icone = (n, x, y, tam) => `<g transform="translate(${x} ${y}) scale(${tam / 24})" fill="none" stroke="${am}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</g>`;
 const item = (x, ic, t, a, b = '') => icone(ic, x, 992, 54) + tx(x + 68, 1015, 34, '#fff', t) + so(x + 68, 1042, 20.5, '#ffe9dc', a) + (b ? so(x + 68, 1066, 20.5, '#ffe9dc', b) : '');
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350"><defs><style>${FACES}</style>
+const mao = `@font-face{font-family:Mao;src:url(data:font/woff;base64,${fs.readFileSync(path.join(__dirname, 'manuscrita.woff')).toString('base64')})}`;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350"><defs><style>${FACES}${mao}</style>
   <linearGradient id="v" x1="0" x2="1"><stop offset="0" stop-color="#c50d16"/><stop offset="1" stop-color="#ee2a2c"/></linearGradient>
   <linearGradient id="o" x1="0" x2="1"><stop offset="0" stop-color="#ffc400"/><stop offset="1" stop-color="#ffdb2e"/></linearGradient>
   <linearGradient id="tl" gradientUnits="userSpaceOnUse" x1="30" y1="150" x2="830" y2="20"><stop offset="0" stop-color="#6d030b"/><stop offset=".5" stop-color="#b30a14"/><stop offset="1" stop-color="#f0202a"/></linearGradient>
@@ -27,6 +28,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" 
   <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a4f8f" stop-opacity=".45"/><stop offset="1" stop-color="#0a4f8f" stop-opacity="0"/></linearGradient>
   <linearGradient id="chao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d030b" stop-opacity="0"/><stop offset=".12" stop-color="#6d030b" stop-opacity=".45"/><stop offset=".26" stop-color="#6d030b" stop-opacity=".97"/><stop offset=".32" stop-color="#6d030b"/><stop offset="1" stop-color="#50020a"/></linearGradient>
   <filter id="sb" x="-10%" y="-30%" width="120%" height="180%"><feDropShadow dy="8" stdDeviation="8" flood-color="#200003" flood-opacity=".42"/></filter>
+  <filter id="sm" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dy="4" stdDeviation="5" flood-color="#0b2a4a" flood-opacity=".9"/></filter>
   <filter id="papel" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".018 .035" numOctaves="4" seed="3"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="2.4" intercept="-.7"/><feFuncG type="linear" slope="2.4" intercept="-.7"/><feFuncB type="linear" slope="2.4" intercept="-.7"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer></filter></defs>
   <rect width="1080" height="1350" fill="#5a020a"/>
   <image href="${foto}" x="0" y="-112" width="1080" height="1350"/>
@@ -34,8 +36,9 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" 
   <rect y="770" width="1080" height="580" fill="url(#chao)"/>
   <g transform="translate(75.6 -4) scale(.86) rotate(-2.6 540 160)">
     ${tarja(120, 122, 860, 158, 'url(#to)', tx(430, 136, 158, 'url(#tl)', 'POSSE DO LULA', 'G75', m + ' textLength="800" lengthAdjust="spacingAndGlyphs"'))}
-    ${tarja(70, 22, 660, 112, 'url(#tv)', tx(330, 92, 102, '#fff', 'CARAVANA ALAGOAS', TIT, m + ' textLength="610" lengthAdjust="spacingAndGlyphs"'))}
-    ${tarja(716, 62, 290, 64, '#5a020a', tx(145, 47, 41, '#fff', 'BRASÍLIA, 5/1', TIT, m))}
+    ${tarja(84, 26, 480, 108, 'url(#tv)', tx(240, 92, 106, '#fff', 'CARAVANA', TIT, m))}
+    ${tarja(550, 60, 300, 66, '#5a020a', tx(150, 48, 42, '#fff', 'BRASÍLIA, 5/1', TIT, m))}
+    <text x="1000" y="374" text-anchor="end" font-family="Mao" font-size="112" fill="#fff" filter="url(#sm)">Alagoas</text>
   </g>
   <g transform="translate(0 -10) rotate(-2.6 540 870)">
     ${tarja(-40, 822, 800, 82, 'url(#v)', tx(110, 62, 57, '#fff', 'SAÍDA: DOMINGO, 3 DE JANEIRO', TIT, 'textLength="650" lengthAdjust="spacingAndGlyphs"'))}
@@ -53,7 +56,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" 
   ${so(70, 1260, 21, am, 'Informações pelo WhatsApp', 800)}
   ${contatos.map(([n, t], i) => so(70 + i * 385, 1288, 20, '#fff', n) + tx(70 + i * 385, 1326, 39, '#fff', t)).join('')}
   <image href="${logo}" x="862" y="1236" width="148" height="103"/>
-  <text transform="translate(1068 760) rotate(-90)" font-family="Sora" font-weight="600" font-size="13" fill="#fff" style="text-shadow:0 0 4px #000">Imagem ilustrativa criada com IA</text></svg>`;
+</svg>`;
 (async () => { const br = await chromium.launch(), p = await br.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 2 });
   await p.setContent('<body style="margin:0">' + svg); await p.evaluate(() => document.fonts.ready);
   await p.screenshot({ path: process.env.SAIDA || path.join(__dirname, 'card.png') }); await br.close(); })();
