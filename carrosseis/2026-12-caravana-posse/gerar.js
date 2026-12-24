@@ -15,13 +15,14 @@ const IC = {
   documento: '<rect x="2" y="4.5" width="20" height="15" rx="2.2"/><circle cx="8" cy="10.3" r="2.1"/><path d="M4.8 16c.5-1.7 1.7-2.5 3.2-2.5s2.7.8 3.2 2.5M14.5 9.5h4.3M14.5 13.5h3.2"/>',
   onibus: '<rect x="4" y="2.8" width="16" height="15.6" rx="2.6"/><path d="M4 12h16M7.5 18.4v2.4M16.5 18.4v2.4M1.7 7.5v3.2M22.3 7.5v3.2M7.7 15.2h.9M15.4 15.2h.9M9.5 5.6h5"/>',
   volta: '<path d="M17 2l4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/>',
-  proibido: '<circle cx="12" cy="12" r="10.3"/><path d="M4.8 4.8l14.4 14.4"/><path d="M10.7 5.2h2.6v2.6l1.7 2.4v6.9a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-6.9l1.7-2.4Z"/>' };
+  pode: '<circle cx="12" cy="12" r="10.3"/><path d="M7.2 12.4l3.3 3.3 6.4-7"/>',
+  proibido: '<circle cx="12" cy="12" r="10.3"/><path d="M4.8 4.8l14.4 14.4"/><rect x="6.8" y="9.2" width="10.4" height="7.6" rx="1.2"/><path d="M9.8 9.2V7.3h4.4v1.9"/>' };
 const icone = (n, x, y, tam) => `<g transform="translate(${x} ${y}) scale(${tam / 24})" fill="none" stroke="${am}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</g>`;
-const item = (x, ic, t, a, b = '') => icone(ic, x, 992, 54) + tx(x + 68, 1015, 34, '#fff', t) + so(x + 68, 1042, 20.5, '#ffe9dc', a) + (b ? so(x + 68, 1066, 20.5, '#ffe9dc', b) : '');
+const item = (x, ic, t, a, b = '') => icone(ic, x, 984, 54) + tx(x + 68, 1008, 34, '#fff', t) + so(x + 68, 1034, 20.5, '#ffe9dc', a) + (b ? so(x + 68, 1057, 20.5, '#ffe9dc', b) : '');
 const mao = `@font-face{font-family:Mao;src:url(data:font/woff;base64,${fs.readFileSync(path.join(__dirname, 'manuscrita.woff')).toString('base64')})}`;
 // linha orgânica que entra no A e sai do s: [x, y, espessura], curva suave com largura variável
-const ENTRA = [[-60, 268, 7], [0, 296, 8], [62, 317, 8.5], [130, 321, 8], [184, 309, 6.8], [209, 291, 6], [204, 273, 5.8], [187, 270, 6], [173, 283, 7], [176, 304, 8.2], [202, 318, 8.6], [250, 315, 8], [335, 291, 6.4], [425, 278, 6.5], [510, 286, 8.3], [572, 286.5, 9], [602, 280, 9.6], [622, 279.5, 9]];
-const SAI = [[908, 296, 8], [926, 296.5, 9.4], [950, 291, 9.4], [985, 268, 7.5], [1022, 254, 6.5], [1058, 262, 7.5], [1120, 292, 8.5]];
+const ENTRA = [[-60, 268, 7], [0, 296, 8], [58, 317, 8.5], [120, 321, 8], [170, 309, 6.8], [195, 291, 6], [190, 273, 5.8], [173, 270, 6], [159, 283, 7], [162, 304, 8.2], [188, 318, 8.6], [235, 317, 8], [300, 303, 6.6], [355, 303, 7], [405, 312, 8.2], [440, 309, 8.6], [456, 303.5, 8], [468, 297, 7]];
+const SAI = [[941, 294.5, 7.5], [950, 285.5, 8.2], [968, 269, 8], [993, 256, 6.8], [1024, 253, 6.5], [1060, 263, 7.5], [1120, 292, 8.5]];
 const linha = (P) => {
   const cr = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3);
   const pts = [];
@@ -46,6 +47,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" 
   <linearGradient id="tl" gradientUnits="userSpaceOnUse" x1="30" y1="150" x2="830" y2="20"><stop offset="0" stop-color="#6d030b"/><stop offset=".5" stop-color="#b30a14"/><stop offset="1" stop-color="#f0202a"/></linearGradient>
   <linearGradient id="to" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffa800"/><stop offset=".5" stop-color="#ffcc12"/><stop offset="1" stop-color="#ffe65a"/></linearGradient>
   <linearGradient id="tv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a3060f"/><stop offset="1" stop-color="#f4333a"/></linearGradient>
+  <linearGradient id="az" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="345" y2="0"><stop offset="0" stop-color="#00cfc4"/><stop offset=".5" stop-color="#0098f0"/><stop offset="1" stop-color="#0044ff"/></linearGradient>
   <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a4f8f" stop-opacity=".45"/><stop offset="1" stop-color="#0a4f8f" stop-opacity="0"/></linearGradient>
   <linearGradient id="chao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d030b" stop-opacity="0"/><stop offset=".12" stop-color="#6d030b" stop-opacity=".45"/><stop offset=".26" stop-color="#6d030b" stop-opacity=".97"/><stop offset=".32" stop-color="#6d030b"/><stop offset="1" stop-color="#50020a"/></linearGradient>
   <filter id="sb" x="-10%" y="-30%" width="120%" height="180%"><feDropShadow dy="8" stdDeviation="8" flood-color="#200003" flood-opacity=".42"/></filter>
@@ -58,10 +60,10 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" 
   <g transform="translate(75.6 -4) scale(.86) rotate(-2.6 540 160)">
     ${tarja(120, 122, 860, 158, 'url(#to)', tx(430, 136, 158, 'url(#tl)', 'POSSE DO LULA', 'G75', m + ' textLength="800" lengthAdjust="spacingAndGlyphs"'))}
     ${tarja(84, 26, 480, 108, 'url(#tv)', tx(240, 92, 106, '#fff', 'CARAVANA', TIT, m))}
-    ${tarja(550, 60, 300, 66, '#5a020a', tx(150, 48, 42, '#fff', 'BRASÍLIA, 5/1', TIT, m))}
+    ${tarja(552, 34, 372, 92, '#fff', tx(186, 80, 92, 'url(#az)', 'ALAGOAS', TIT, m))}
   </g>
   <g filter="url(#sm)" fill="#fff">
-    <g transform="translate(75.6 -4) scale(.86) rotate(-2.6 540 160)"><text x="1000" y="374" text-anchor="end" font-family="Mao" font-size="112">Alagoas</text></g>
+    <g transform="translate(75.6 -4) scale(.86) rotate(-2.6 540 160)"><text x="1004" y="381" text-anchor="end" font-family="Mao" font-size="112">em Brasília</text></g>
     <path d="${linha(ENTRA)}"/><path d="${linha(SAI)}"/>
   </g>
   <g transform="translate(0 -10) rotate(-2.6 540 870)">
@@ -71,12 +73,14 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" 
   </g>
   ${item(70, 'documento', 'DOCUMENTO COM FOTO', 'Leve o original.')}
   ${item(450, 'onibus', 'NO EMBARQUE', 'Chegue antes das 10h.', 'Use o cinto.')}
-  ${item(772, 'volta', 'BATE E VOLTA', 'Posse e retorno.')}
-  <rect x="70" y="1080" width="940" height="68" fill="none" stroke="${am}" stroke-width="3"/>
-  ${icone('proibido', 88, 1089, 50)}
-  ${tx(154, 1128, 39, am, 'NÃO ENTRAM NA ESPLANADA:', TIT, 'textLength="404" lengthAdjust="spacingAndGlyphs"')}
-  ${so(580, 1108, 21.5, '#fff', 'Garrafa, cooler, mala, bandeira,')}${so(580, 1135, 21.5, '#fff', 'mastro e bebida alcoólica.')}
-  <g>${tarja(-10, 1166, 1100, 62, '#fff3da', tx(80, 46, 42, vinho, 'REUNIÃO VIRTUAL') + `<rect x="358" y="12" width="2" height="38" fill="${vinho}" opacity=".5"/>` + tx(378, 46, 42, '#d3101a', 'SEGUNDA, 28 DE DEZEMBRO') + `<rect x="886" width="214" height="62" fill="url(#v)"/>` + tx(980, 50, 54, '#fff', '18H', 'G75', m))}</g>
+  ${item(772, 'volta', 'BATE E VOLTA', 'Posse dia 5/1', 'e retorno.')}
+  <rect x="70" y="1070" width="940" height="88" fill="none" stroke="${am}" stroke-width="3"/>
+  <rect x="446" y="1082" width="2" height="64" fill="${am}" opacity=".55"/>
+  ${icone('pode', 84, 1091, 46)}${tx(142, 1103, 30, am, 'PODE LEVAR')}
+  ${so(142, 1126, 18.5, '#fff', 'Água em garrafa transparente,')}${so(142, 1148, 18.5, '#fff', 'lanche em saco transparente.')}
+  ${icone('proibido', 462, 1091, 46)}${tx(520, 1103, 30, am, 'NÃO ENTRAM NA ESPLANADA')}
+  ${so(520, 1126, 18.5, '#fff', 'Mala, cooler, bandeira, mastro, spray, bebida')}${so(520, 1148, 18.5, '#fff', 'alcoólica, garrafa térmica, de vidro ou metal.')}
+  <g>${tarja(-10, 1172, 1100, 60, '#fff3da', tx(80, 46, 42, vinho, 'REUNIÃO VIRTUAL') + `<rect x="358" y="12" width="2" height="38" fill="${vinho}" opacity=".5"/>` + tx(378, 46, 42, '#d3101a', 'SEGUNDA, 28 DE DEZEMBRO') + `<rect x="886" width="214" height="60" fill="url(#v)"/>` + tx(980, 50, 54, '#fff', '18H', 'G75', m))}</g>
   ${so(70, 1260, 21, am, 'Informações pelo WhatsApp', 800)}
   ${contatos.map(([n, t], i) => so(70 + i * 385, 1288, 20, '#fff', n) + tx(70 + i * 385, 1326, 39, '#fff', t)).join('')}
   <image href="${logo}" x="862" y="1236" width="148" height="103"/>
