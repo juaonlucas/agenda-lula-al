@@ -41,6 +41,7 @@ const linha = (P) => {
   });
   return d;
 };
+const passo = contatos.length > 2 ? 262 : 385;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350"><defs><style>${FACES}${mao}</style>
   <linearGradient id="v" x1="0" x2="1"><stop offset="0" stop-color="#c50d16"/><stop offset="1" stop-color="#ee2a2c"/></linearGradient>
   <linearGradient id="o" x1="0" x2="1"><stop offset="0" stop-color="#ffc400"/><stop offset="1" stop-color="#ffdb2e"/></linearGradient>
@@ -82,7 +83,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" 
   ${so(520, 1126, 18.5, '#fff', 'Mala, cooler, bandeira, mastro, spray, bebida')}${so(520, 1148, 18.5, '#fff', 'alcoólica, garrafa térmica, de vidro ou metal.')}
   <g>${tarja(-10, 1172, 1100, 60, '#fff3da', tx(80, 46, 42, vinho, 'REUNIÃO VIRTUAL') + `<rect x="358" y="12" width="2" height="38" fill="${vinho}" opacity=".5"/>` + tx(378, 46, 42, '#d3101a', 'SEGUNDA, 28 DE DEZEMBRO') + `<rect x="886" width="214" height="60" fill="url(#v)"/>` + tx(980, 50, 54, '#fff', '18H', 'G75', m))}</g>
   ${so(70, 1260, 21, am, 'Informações pelo WhatsApp', 800)}
-  ${contatos.map(([n, t], i) => so(70 + i * 385, 1288, 20, '#fff', n) + tx(70 + i * 385, 1326, 39, '#fff', t)).join('')}
+  ${contatos.map(([n, t], i) => so(70 + i * passo, 1289, 20, '#fff', n) + tx(70 + i * passo, 1325, contatos.length > 2 ? 35 : 39, '#fff', t)).join('')}
   <image href="${logo}" x="862" y="1236" width="148" height="103"/>
 </svg>`;
 (async () => { const br = await chromium.launch(), p = await br.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 2 });
