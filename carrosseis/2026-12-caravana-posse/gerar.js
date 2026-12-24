@@ -1,48 +1,48 @@
 // Card de instruções da Caravana da Posse (1080x1350). Uso: CONTATOS='Nome|telefone;Nome|telefone' SAIDA=arquivo.png node gerar.js
-// Os telefones entram só na hora de gerar: este repositório é público. onibus.png: ônibus em 3D com a foto oficial (Ricardo Stuckert/PR) plotada.
+// Os telefones entram só na hora de gerar: este repositório é público. base.jpg: imagem ilustrativa criada com IA, enviada pelo cliente.
 const fs = require('fs'), path = require('path');
 const base = path.join(__dirname, '../2026-12-presentes');
 const lib = fs.readFileSync(path.join(base, 'gerar.js'), 'utf8').split('const slides = [')[0];
 const { chromium, TIT, FACES, logo } = new Function('require', '__dirname', 'process', lib + ';return { chromium, TIT, FACES, logo };')(require, base, process);
 const contatos = (process.env.CONTATOS || 'Nome|(00) 00000-0000;Nome|(00) 00000-0000').split(';').map(c => c.split('|'));
-const onibus = 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, 'onibus.png')).toString('base64');
+const foto = 'data:image/jpeg;base64,' + fs.readFileSync(path.join(__dirname, 'base.jpg')).toString('base64');
 const tarja = (x, y, w, h, fundo, dentro) => `<g transform="translate(${x} ${y})" filter="url(#sb)"><rect width="${w}" height="${h}" fill="${fundo}"/><rect width="${w}" height="${h}" filter="url(#papel)" opacity=".4" style="mix-blend-mode:soft-light"/>${dentro}</g>`;
 const tx = (x, y, tam, cor, t, f = TIT, extra = '') => `<text x="${x}" y="${y}" font-family="${f}" font-weight="900" font-size="${tam}" fill="${cor}" ${extra}>${t}</text>`;
 const so = (x, y, tam, cor, t, w = 600) => `<text x="${x}" y="${y}" font-family="Sora" font-weight="${w}" font-size="${tam}" fill="${cor}">${t}</text>`;
 const m = 'text-anchor="middle"', am = '#ffd21f', vinho = '#6d030b';
-const item = (x, t, a) => `<rect x="${x}" y="946" width="7" height="62" fill="${am}"/>` + tx(x + 20, 973, 35, '#fff', t) + so(x + 20, 1004, 20.5, '#ffe9dc', a);
+const item = (x, t, a) => `<rect x="${x}" y="990" width="7" height="58" fill="${am}"/>` + tx(x + 20, 1016, 34, '#fff', t) + so(x + 20, 1045, 20.5, '#ffe9dc', a);
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350"><defs><style>${FACES}</style>
   <linearGradient id="v" x1="0" x2="1"><stop offset="0" stop-color="#c50d16"/><stop offset="1" stop-color="#ee2a2c"/></linearGradient>
   <linearGradient id="o" x1="0" x2="1"><stop offset="0" stop-color="#ffc400"/><stop offset="1" stop-color="#ffdb2e"/></linearGradient>
-  <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b7fc0"/><stop offset=".6" stop-color="#4fbfe3"/><stop offset="1" stop-color="#ffe3a6"/></linearGradient>
-  <radialGradient id="sol"><stop offset="0" stop-color="#fff3c4"/><stop offset=".4" stop-color="#ffd87a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd87a" stop-opacity="0"/></radialGradient>
-  <linearGradient id="chao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8242a"/><stop offset=".2" stop-color="#850812"/><stop offset="1" stop-color="#5a020a"/></linearGradient>
+  <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a4f8f" stop-opacity=".45"/><stop offset="1" stop-color="#0a4f8f" stop-opacity="0"/></linearGradient>
+  <linearGradient id="chao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d030b" stop-opacity="0"/><stop offset=".12" stop-color="#6d030b" stop-opacity=".45"/><stop offset=".26" stop-color="#6d030b" stop-opacity=".97"/><stop offset=".32" stop-color="#6d030b"/><stop offset="1" stop-color="#50020a"/></linearGradient>
   <filter id="sb" x="-10%" y="-30%" width="120%" height="180%"><feDropShadow dy="8" stdDeviation="8" flood-color="#200003" flood-opacity=".42"/></filter>
   <filter id="papel" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".018 .035" numOctaves="4" seed="3"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="2.4" intercept="-.7"/><feFuncG type="linear" slope="2.4" intercept="-.7"/><feFuncB type="linear" slope="2.4" intercept="-.7"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer></filter></defs>
-  <rect width="1080" height="640" fill="url(#ceu)"/><circle cx="800" cy="500" r="420" fill="url(#sol)"/>
-  <rect y="600" width="1080" height="750" fill="url(#chao)"/>
-  <g transform="rotate(-2.6 540 160)">
+  <rect width="1080" height="1350" fill="#5a020a"/>
+  <image href="${foto}" x="0" y="-112" width="1080" height="1350"/>
+  <rect width="1080" height="330" fill="url(#ceu)"/>
+  <rect y="770" width="1080" height="580" fill="url(#chao)"/>
+  <g transform="translate(75.6 -4) scale(.86) rotate(-2.6 540 160)">
     ${tarja(120, 122, 860, 158, 'url(#o)', tx(430, 136, 158, '#8f0710', 'POSSE DO LULA', 'G75', m + ' textLength="800" lengthAdjust="spacingAndGlyphs"'))}
     ${tarja(70, 22, 660, 112, 'url(#v)', tx(330, 92, 102, '#fff', 'CARAVANA ALAGOAS', TIT, m + ' textLength="610" lengthAdjust="spacingAndGlyphs"'))}
     ${tarja(716, 62, 290, 64, '#5a020a', tx(145, 47, 41, '#fff', 'BRASÍLIA, 5/1', TIT, m))}
   </g>
-  <image href="${onibus}" x="-10" y="262" width="1100" height="572"/>
-  <g transform="rotate(-2.6 540 800)">
-    ${tarja(-40, 742, 800, 88, 'url(#v)', tx(110, 66, 60, '#fff', 'SAÍDA: DOMINGO, 3 DE JANEIRO', TIT, 'textLength="660" lengthAdjust="spacingAndGlyphs"'))}
-    ${tarja(760, 742, 380, 88, 'url(#o)', tx(150, 71, 76, '#8f0710', '10H', 'G75', m))}
-    ${tarja(110, 830, 800, 62, '#fff3da', tx(26, 46, 42, vinho, 'SEDE DO PT ALAGOAS') + `<rect x="354" y="14" width="2" height="34" fill="${vinho}" opacity=".5"/>` + so(370, 40, 23, vinho, 'R. França Morel, 63, Centro, Maceió'))}
+  <g transform="translate(0 -10) rotate(-2.6 540 870)">
+    ${tarja(-40, 822, 800, 82, 'url(#v)', tx(110, 62, 57, '#fff', 'SAÍDA: DOMINGO, 3 DE JANEIRO', TIT, 'textLength="650" lengthAdjust="spacingAndGlyphs"'))}
+    ${tarja(760, 822, 380, 82, 'url(#o)', tx(150, 67, 72, '#8f0710', '10H', 'G75', m))}
+    ${tarja(110, 904, 800, 56, '#fff3da', tx(26, 43, 41, vinho, 'SEDE DO PT ALAGOAS') + `<rect x="350" y="12" width="2" height="32" fill="${vinho}" opacity=".5"/>` + so(368, 37, 23, vinho, 'R. França Morel, 63, Centro, Maceió'))}
   </g>
   ${item(70, 'DOCUMENTO COM FOTO', 'Leve o original.')}
   ${item(412, 'NO EMBARQUE', 'Chegue antes das 10h. Use o cinto.')}
   ${item(812, 'BATE E VOLTA', 'Posse e retorno.')}
-  <rect x="70" y="1036" width="940" height="82" fill="none" stroke="${am}" stroke-width="3"/>
-  ${tx(94, 1092, 41, am, 'NÃO ENTRAM NA ESPLANADA:', TIT, 'textLength="424" lengthAdjust="spacingAndGlyphs"')}
-  ${so(540, 1071, 21.5, '#fff', 'Garrafa, cooler, mala, bandeira,')}${so(540, 1100, 21.5, '#fff', 'mastro e bebida alcoólica.')}
-  <g>${tarja(-10, 1148, 1100, 74, '#fff3da', tx(80, 52, 43, vinho, 'REUNIÃO VIRTUAL') + `<rect x="362" y="16" width="2" height="42" fill="${vinho}" opacity=".5"/>` + tx(382, 52, 43, '#d3101a', 'SEGUNDA, 28 DE DEZEMBRO') + `<rect x="886" width="214" height="74" fill="url(#v)"/>` + tx(980, 57, 58, '#fff', '18H', 'G75', m))}</g>
-  ${so(70, 1256, 22, am, 'Informações pelo WhatsApp', 800)}
-  ${contatos.map(([n, t], i) => so(70 + i * 385, 1286, 21, '#fff', n) + tx(70 + i * 385, 1326, 40, '#fff', t)).join('')}
-  <image href="${logo}" x="862" y="1232" width="148" height="103"/>
-  <text transform="translate(1070 700) rotate(-90)" font-family="Sora" font-weight="600" font-size="13" fill="#fff" opacity=".9">Foto: Ricardo Stuckert/PR</text></svg>`;
+  <rect x="70" y="1068" width="940" height="72" fill="none" stroke="${am}" stroke-width="3"/>
+  ${tx(94, 1119, 41, am, 'NÃO ENTRAM NA ESPLANADA:', TIT, 'textLength="424" lengthAdjust="spacingAndGlyphs"')}
+  ${so(540, 1098, 21.5, '#fff', 'Garrafa, cooler, mala, bandeira,')}${so(540, 1126, 21.5, '#fff', 'mastro e bebida alcoólica.')}
+  <g>${tarja(-10, 1160, 1100, 66, '#fff3da', tx(80, 48, 42, vinho, 'REUNIÃO VIRTUAL') + `<rect x="358" y="14" width="2" height="38" fill="${vinho}" opacity=".5"/>` + tx(378, 48, 42, '#d3101a', 'SEGUNDA, 28 DE DEZEMBRO') + `<rect x="886" width="214" height="66" fill="url(#v)"/>` + tx(980, 52, 54, '#fff', '18H', 'G75', m))}</g>
+  ${so(70, 1260, 21, am, 'Informações pelo WhatsApp', 800)}
+  ${contatos.map(([n, t], i) => so(70 + i * 385, 1288, 20, '#fff', n) + tx(70 + i * 385, 1326, 39, '#fff', t)).join('')}
+  <image href="${logo}" x="862" y="1236" width="148" height="103"/>
+  <text transform="translate(1068 760) rotate(-90)" font-family="Sora" font-weight="600" font-size="13" fill="#fff" style="text-shadow:0 0 4px #000">Imagem ilustrativa criada com IA</text></svg>`;
 (async () => { const br = await chromium.launch(), p = await br.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 2 });
   await p.setContent('<body style="margin:0">' + svg); await p.evaluate(() => document.fonts.ready);
   await p.screenshot({ path: process.env.SAIDA || path.join(__dirname, 'card.png') }); await br.close(); })();
