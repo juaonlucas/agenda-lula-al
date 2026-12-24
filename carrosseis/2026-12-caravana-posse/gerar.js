@@ -10,7 +10,14 @@ const tarja = (x, y, w, h, fundo, dentro) => `<g transform="translate(${x} ${y})
 const tx = (x, y, tam, cor, t, f = TIT, extra = '') => `<text x="${x}" y="${y}" font-family="${f}" font-weight="900" font-size="${tam}" fill="${cor}" ${extra}>${t}</text>`;
 const so = (x, y, tam, cor, t, w = 600) => `<text x="${x}" y="${y}" font-family="Sora" font-weight="${w}" font-size="${tam}" fill="${cor}">${t}</text>`;
 const m = 'text-anchor="middle"', am = '#ffd21f', vinho = '#6d030b';
-const item = (x, t, a) => `<rect x="${x}" y="990" width="7" height="58" fill="${am}"/>` + tx(x + 20, 1016, 34, '#fff', t) + so(x + 20, 1045, 20.5, '#ffe9dc', a);
+// ícones de linha, todos na mesma grade de 24 e no mesmo traço
+const IC = {
+  documento: '<rect x="2" y="4.5" width="20" height="15" rx="2.2"/><circle cx="8" cy="10.3" r="2.1"/><path d="M4.8 16c.5-1.7 1.7-2.5 3.2-2.5s2.7.8 3.2 2.5M14.5 9.5h4.3M14.5 13.5h3.2"/>',
+  onibus: '<rect x="4" y="2.8" width="16" height="15.6" rx="2.6"/><path d="M4 12h16M7.5 18.4v2.4M16.5 18.4v2.4M1.7 7.5v3.2M22.3 7.5v3.2M7.7 15.2h.9M15.4 15.2h.9M9.5 5.6h5"/>',
+  volta: '<path d="M17 2l4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/>',
+  proibido: '<circle cx="12" cy="12" r="10.3"/><path d="M4.8 4.8l14.4 14.4"/><path d="M10.7 5.2h2.6v2.6l1.7 2.4v6.9a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-6.9l1.7-2.4Z"/>' };
+const icone = (n, x, y, tam) => `<g transform="translate(${x} ${y}) scale(${tam / 24})" fill="none" stroke="${am}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</g>`;
+const item = (x, ic, t, a, b = '') => icone(ic, x, 992, 54) + tx(x + 68, 1015, 34, '#fff', t) + so(x + 68, 1042, 20.5, '#ffe9dc', a) + (b ? so(x + 68, 1066, 20.5, '#ffe9dc', b) : '');
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350"><defs><style>${FACES}</style>
   <linearGradient id="v" x1="0" x2="1"><stop offset="0" stop-color="#c50d16"/><stop offset="1" stop-color="#ee2a2c"/></linearGradient>
   <linearGradient id="o" x1="0" x2="1"><stop offset="0" stop-color="#ffc400"/><stop offset="1" stop-color="#ffdb2e"/></linearGradient>
@@ -32,13 +39,14 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" 
     ${tarja(760, 822, 380, 82, 'url(#o)', tx(150, 67, 72, '#8f0710', '10H', 'G75', m))}
     ${tarja(110, 904, 800, 56, '#fff3da', tx(26, 43, 41, vinho, 'SEDE DO PT ALAGOAS') + `<rect x="350" y="12" width="2" height="32" fill="${vinho}" opacity=".5"/>` + so(368, 37, 23, vinho, 'R. França Morel, 63, Centro, Maceió'))}
   </g>
-  ${item(70, 'DOCUMENTO COM FOTO', 'Leve o original.')}
-  ${item(412, 'NO EMBARQUE', 'Chegue antes das 10h. Use o cinto.')}
-  ${item(812, 'BATE E VOLTA', 'Posse e retorno.')}
-  <rect x="70" y="1068" width="940" height="72" fill="none" stroke="${am}" stroke-width="3"/>
-  ${tx(94, 1119, 41, am, 'NÃO ENTRAM NA ESPLANADA:', TIT, 'textLength="424" lengthAdjust="spacingAndGlyphs"')}
-  ${so(540, 1098, 21.5, '#fff', 'Garrafa, cooler, mala, bandeira,')}${so(540, 1126, 21.5, '#fff', 'mastro e bebida alcoólica.')}
-  <g>${tarja(-10, 1160, 1100, 66, '#fff3da', tx(80, 48, 42, vinho, 'REUNIÃO VIRTUAL') + `<rect x="358" y="14" width="2" height="38" fill="${vinho}" opacity=".5"/>` + tx(378, 48, 42, '#d3101a', 'SEGUNDA, 28 DE DEZEMBRO') + `<rect x="886" width="214" height="66" fill="url(#v)"/>` + tx(980, 52, 54, '#fff', '18H', 'G75', m))}</g>
+  ${item(70, 'documento', 'DOCUMENTO COM FOTO', 'Leve o original.')}
+  ${item(450, 'onibus', 'NO EMBARQUE', 'Chegue antes das 10h.', 'Use o cinto.')}
+  ${item(772, 'volta', 'BATE E VOLTA', 'Posse e retorno.')}
+  <rect x="70" y="1080" width="940" height="68" fill="none" stroke="${am}" stroke-width="3"/>
+  ${icone('proibido', 88, 1089, 50)}
+  ${tx(154, 1128, 39, am, 'NÃO ENTRAM NA ESPLANADA:', TIT, 'textLength="404" lengthAdjust="spacingAndGlyphs"')}
+  ${so(580, 1108, 21.5, '#fff', 'Garrafa, cooler, mala, bandeira,')}${so(580, 1135, 21.5, '#fff', 'mastro e bebida alcoólica.')}
+  <g>${tarja(-10, 1166, 1100, 62, '#fff3da', tx(80, 46, 42, vinho, 'REUNIÃO VIRTUAL') + `<rect x="358" y="12" width="2" height="38" fill="${vinho}" opacity=".5"/>` + tx(378, 46, 42, '#d3101a', 'SEGUNDA, 28 DE DEZEMBRO') + `<rect x="886" width="214" height="62" fill="url(#v)"/>` + tx(980, 50, 54, '#fff', '18H', 'G75', m))}</g>
   ${so(70, 1260, 21, am, 'Informações pelo WhatsApp', 800)}
   ${contatos.map(([n, t], i) => so(70 + i * 385, 1288, 20, '#fff', n) + tx(70 + i * 385, 1326, 39, '#fff', t)).join('')}
   <image href="${logo}" x="862" y="1236" width="148" height="103"/>
