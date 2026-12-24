@@ -10,7 +10,7 @@ const tarja = (x, y, w, h, fundo, dentro) => `<g transform="translate(${x} ${y})
 const tx = (x, y, tam, cor, t, f = TIT, extra = '') => `<text x="${x}" y="${y}" font-family="${f}" font-weight="900" font-size="${tam}" fill="${cor}" ${extra}>${t}</text>`;
 const so = (x, y, tam, cor, t, w = 600) => `<text x="${x}" y="${y}" font-family="Sora" font-weight="${w}" font-size="${tam}" fill="${cor}">${t}</text>`;
 const m = 'text-anchor="middle"', am = '#ffd21f', vinho = '#6d030b';
-const item = (x, y, t, a, b = '') => `<rect x="${x}" y="${y - 22}" width="7" height="${b ? 88 : 58}" fill="${am}"/>` + tx(x + 22, y + 4, 35, '#fff', t) + so(x + 22, y + 34, 20.5, '#ffe9dc', a) + (b ? so(x + 22, y + 61, 20.5, '#ffe9dc', b) : '');
+const item = (x, t, a) => `<rect x="${x}" y="946" width="7" height="62" fill="${am}"/>` + tx(x + 20, 973, 35, '#fff', t) + so(x + 20, 1004, 20.5, '#ffe9dc', a);
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350"><defs><style>${FACES}</style>
   <linearGradient id="v" x1="0" x2="1"><stop offset="0" stop-color="#c50d16"/><stop offset="1" stop-color="#ee2a2c"/></linearGradient>
   <linearGradient id="o" x1="0" x2="1"><stop offset="0" stop-color="#ffc400"/><stop offset="1" stop-color="#ffdb2e"/></linearGradient>
@@ -32,10 +32,12 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" 
     ${tarja(760, 742, 380, 88, 'url(#o)', tx(150, 71, 76, '#8f0710', '10H', 'G75', m))}
     ${tarja(110, 830, 800, 62, '#fff3da', tx(26, 46, 42, vinho, 'SEDE DO PT ALAGOAS') + `<rect x="354" y="14" width="2" height="34" fill="${vinho}" opacity=".5"/>` + so(370, 40, 23, vinho, 'R. França Morel, 63, Centro, Maceió'))}
   </g>
-  ${item(70, 948, 'DOCUMENTO COM FOTO', 'Leve o original. Sem ele,', 'não dá para embarcar.')}
-  ${item(70, 1056, 'CRIANÇA OU ADOLESCENTE', 'Leve o documento. Sem os pais,', 'precisa de autorização de viagem.')}
-  ${item(560, 948, 'NO EMBARQUE', 'Chegue antes das 10h. Mala com nome', 'e telefone e cinto sempre afivelado.')}
-  ${item(560, 1056, 'NÃO ENTRAM NA ESPLANADA', 'Garrafas, cooler, mastro de bandeira', 'e bebida alcoólica.')}
+  ${item(70, 'DOCUMENTO COM FOTO', 'Leve o original.')}
+  ${item(412, 'NO EMBARQUE', 'Chegue antes das 10h. Use o cinto.')}
+  ${item(812, 'BATE E VOLTA', 'Posse e retorno.')}
+  <rect x="70" y="1036" width="940" height="82" fill="none" stroke="${am}" stroke-width="3"/>
+  ${tx(94, 1092, 41, am, 'NÃO ENTRAM NA ESPLANADA:', TIT, 'textLength="424" lengthAdjust="spacingAndGlyphs"')}
+  ${so(540, 1071, 21.5, '#fff', 'Garrafa, cooler, mala, bandeira,')}${so(540, 1100, 21.5, '#fff', 'mastro e bebida alcoólica.')}
   <g>${tarja(-10, 1148, 1100, 74, '#fff3da', tx(80, 52, 43, vinho, 'REUNIÃO VIRTUAL') + `<rect x="362" y="16" width="2" height="42" fill="${vinho}" opacity=".5"/>` + tx(382, 52, 43, '#d3101a', 'SEGUNDA, 28 DE DEZEMBRO') + `<rect x="886" width="214" height="74" fill="url(#v)"/>` + tx(980, 57, 58, '#fff', '18H', 'G75', m))}</g>
   ${so(70, 1256, 22, am, 'Informações pelo WhatsApp', 800)}
   ${contatos.map(([n, t], i) => so(70 + i * 385, 1286, 21, '#fff', n) + tx(70 + i * 385, 1326, 40, '#fff', t)).join('')}
