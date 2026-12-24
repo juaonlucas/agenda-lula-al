@@ -21,6 +21,9 @@ const item = (x, ic, t, a, b = '') => icone(ic, x, 992, 54) + tx(x + 68, 1015, 3
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350"><defs><style>${FACES}</style>
   <linearGradient id="v" x1="0" x2="1"><stop offset="0" stop-color="#c50d16"/><stop offset="1" stop-color="#ee2a2c"/></linearGradient>
   <linearGradient id="o" x1="0" x2="1"><stop offset="0" stop-color="#ffc400"/><stop offset="1" stop-color="#ffdb2e"/></linearGradient>
+  <linearGradient id="tl" gradientUnits="userSpaceOnUse" x1="30" y1="150" x2="830" y2="20"><stop offset="0" stop-color="#6d030b"/><stop offset=".5" stop-color="#b30a14"/><stop offset="1" stop-color="#f0202a"/></linearGradient>
+  <linearGradient id="to" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffa800"/><stop offset=".5" stop-color="#ffcc12"/><stop offset="1" stop-color="#ffe65a"/></linearGradient>
+  <linearGradient id="tv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a3060f"/><stop offset="1" stop-color="#f4333a"/></linearGradient>
   <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a4f8f" stop-opacity=".45"/><stop offset="1" stop-color="#0a4f8f" stop-opacity="0"/></linearGradient>
   <linearGradient id="chao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d030b" stop-opacity="0"/><stop offset=".12" stop-color="#6d030b" stop-opacity=".45"/><stop offset=".26" stop-color="#6d030b" stop-opacity=".97"/><stop offset=".32" stop-color="#6d030b"/><stop offset="1" stop-color="#50020a"/></linearGradient>
   <filter id="sb" x="-10%" y="-30%" width="120%" height="180%"><feDropShadow dy="8" stdDeviation="8" flood-color="#200003" flood-opacity=".42"/></filter>
@@ -30,8 +33,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" 
   <rect width="1080" height="330" fill="url(#ceu)"/>
   <rect y="770" width="1080" height="580" fill="url(#chao)"/>
   <g transform="translate(75.6 -4) scale(.86) rotate(-2.6 540 160)">
-    ${tarja(120, 122, 860, 158, 'url(#o)', tx(430, 136, 158, '#8f0710', 'POSSE DO LULA', 'G75', m + ' textLength="800" lengthAdjust="spacingAndGlyphs"'))}
-    ${tarja(70, 22, 660, 112, 'url(#v)', tx(330, 92, 102, '#fff', 'CARAVANA ALAGOAS', TIT, m + ' textLength="610" lengthAdjust="spacingAndGlyphs"'))}
+    ${tarja(120, 122, 860, 158, 'url(#to)', tx(430, 136, 158, 'url(#tl)', 'POSSE DO LULA', 'G75', m + ' textLength="800" lengthAdjust="spacingAndGlyphs"'))}
+    ${tarja(70, 22, 660, 112, 'url(#tv)', tx(330, 92, 102, '#fff', 'CARAVANA ALAGOAS', TIT, m + ' textLength="610" lengthAdjust="spacingAndGlyphs"'))}
     ${tarja(716, 62, 290, 64, '#5a020a', tx(145, 47, 41, '#fff', 'BRASÍLIA, 5/1', TIT, m))}
   </g>
   <g transform="translate(0 -10) rotate(-2.6 540 870)">
