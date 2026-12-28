@@ -81,7 +81,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" 
   ${so(142, 1126, 18.5, '#fff', 'Água em garrafa transparente,')}${so(142, 1148, 18.5, '#fff', 'lanche em saco transparente.')}
   ${icone('proibido', 462, 1091, 46)}${tx(520, 1103, 30, am, 'NÃO ENTRAM NA ESPLANADA')}
   ${so(520, 1126, 18.5, '#fff', 'Mala, cooler, bandeira, mastro, spray, bebida')}${so(520, 1148, 18.5, '#fff', 'alcoólica, garrafa térmica, de vidro ou metal.')}
-  <g>${tarja(-10, 1172, 1100, 60, '#fff3da', tx(80, 46, 42, vinho, 'REUNIÃO VIRTUAL') + `<rect x="358" y="12" width="2" height="38" fill="${vinho}" opacity=".5"/>` + tx(378, 46, 42, '#d3101a', 'SEGUNDA, 28 DE DEZEMBRO') + `<rect x="886" width="214" height="60" fill="url(#v)"/>` + tx(980, 50, 54, '#fff', '18H', 'G75', m))}</g>
+  <g>${tarja(-10, 1172, 1100, 60, '#fff3da', tx(80, 46, 42, vinho, 'REUNIÃO VIRTUAL') + `<rect x="358" y="12" width="2" height="38" fill="${vinho}" opacity=".5"/>` + tx(378, 46, 42, '#d3101a', 'QUARTA, 30 DE DEZEMBRO') + `<rect x="886" width="214" height="60" fill="url(#v)"/>` + tx(980, 50, 54, '#fff', '18H', 'G75', m))}</g>
   ${so(70, 1260, 21, am, 'Informações pelo WhatsApp', 800)}
   ${contatos.map(([n, t], i) => so(70 + i * passo, 1289, 20, '#fff', n) + tx(70 + i * passo, 1325, contatos.length > 2 ? 35 : 39, '#fff', t)).join('')}
   <image href="${logo}" x="862" y="1236" width="148" height="103"/>
