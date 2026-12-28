@@ -55,9 +55,9 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" 
   <filter id="sm" filterUnits="userSpaceOnUse" x="-60" y="180" width="1200" height="220"><feDropShadow dy="4" stdDeviation="5" flood-color="#0b2a4a" flood-opacity=".9"/></filter>
   <filter id="papel" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".018 .035" numOctaves="4" seed="3"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="2.4" intercept="-.7"/><feFuncG type="linear" slope="2.4" intercept="-.7"/><feFuncB type="linear" slope="2.4" intercept="-.7"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer></filter></defs>
   <rect width="1080" height="1350" fill="#5a020a"/>
-  <image href="${foto}" x="0" y="-112" width="1080" height="1350"/>
+  <image href="${foto}" x="0" y="-114" width="1080" height="1350"/>
   <rect width="1080" height="330" fill="url(#ceu)"/>
-  <rect y="770" width="1080" height="580" fill="url(#chao)"/>
+  <rect y="748" width="1080" height="602" fill="url(#chao)"/>
   <g transform="translate(75.6 -4) scale(.86) rotate(-2.6 540 160)">
     ${tarja(120, 122, 860, 158, 'url(#to)', tx(430, 136, 158, 'url(#tl)', 'POSSE DO LULA', 'G75', m + ' textLength="800" lengthAdjust="spacingAndGlyphs"'))}
     ${tarja(84, 26, 480, 108, 'url(#tv)', tx(240, 92, 106, '#fff', 'CARAVANA', TIT, m))}
@@ -67,20 +67,24 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" 
     <g transform="translate(75.6 -4) scale(.86) rotate(-2.6 540 160)"><text x="1004" y="381" text-anchor="end" font-family="Mao" font-size="112">em Brasília</text></g>
     <path d="${linha(ENTRA)}"/><path d="${linha(SAI)}"/>
   </g>
-  <g transform="translate(0 -10) rotate(-2.6 540 870)">
+  <g transform="translate(0 -38) rotate(-2.6 540 870)">
     ${tarja(-40, 822, 800, 82, 'url(#v)', tx(110, 62, 57, '#fff', 'SAÍDA: DOMINGO, 3 DE JANEIRO', TIT, 'textLength="650" lengthAdjust="spacingAndGlyphs"'))}
     ${tarja(760, 822, 380, 82, 'url(#o)', tx(150, 67, 72, '#8f0710', '10H', 'G75', m))}
     ${tarja(110, 904, 800, 56, '#fff3da', tx(26, 43, 41, vinho, 'SEDE DO PT ALAGOAS') + `<rect x="350" y="12" width="2" height="32" fill="${vinho}" opacity=".5"/>` + so(368, 37, 23, vinho, 'R. França Morel, 63, Centro, Maceió'))}
   </g>
+  <g transform="translate(0 -32)">
   ${item(70, 'documento', 'DOCUMENTO COM FOTO', 'Leve o original.')}
   ${item(450, 'onibus', 'NO EMBARQUE', 'Chegue antes das 10h.', 'Use o cinto.')}
   ${item(772, 'volta', 'BATE E VOLTA', 'Posse dia 5/1', 'e retorno.')}
   <rect x="70" y="1070" width="940" height="88" fill="none" stroke="${am}" stroke-width="3"/>
   <rect x="446" y="1082" width="2" height="64" fill="${am}" opacity=".55"/>
-  ${icone('pode', 84, 1091, 46)}${tx(142, 1103, 30, am, 'PODE LEVAR')}
-  ${so(142, 1126, 18.5, '#fff', 'Água em garrafa transparente,')}${so(142, 1148, 18.5, '#fff', 'lanche em saco transparente.')}
+  ${icone('pode', 84, 1091, 46)}${tx(142, 1102, 27.5, am, 'PODE LEVAR LANCHE E ÁGUA')}
+  ${so(142, 1126, 18.5, '#fff', 'Lanche em saco transparente,')}${so(142, 1148, 18.5, '#fff', 'água em garrafa transparente.')}
   ${icone('proibido', 462, 1091, 46)}${tx(520, 1103, 30, am, 'NÃO ENTRAM NA ESPLANADA')}
   ${so(520, 1126, 18.5, '#fff', 'Mala, cooler, bandeira, mastro, spray, bebida')}${so(520, 1148, 18.5, '#fff', 'alcoólica, garrafa térmica, de vidro ou metal.')}
+  <rect x="68.5" y="1157" width="943" height="35" fill="${am}"/>
+  ${tx(540, 1184.5, 28, '#6d030b', 'CUSTOS DURANTE A VIAGEM: POR CONTA DE CADA PASSAGEIRO(A)', TIT, m)}
+  </g>
   <g>${tarja(-10, 1172, 1100, 60, '#fff3da', tx(80, 46, 42, vinho, 'REUNIÃO VIRTUAL') + `<rect x="358" y="12" width="2" height="38" fill="${vinho}" opacity=".5"/>` + tx(378, 46, 42, '#d3101a', 'QUARTA, 30 DE DEZEMBRO') + `<rect x="886" width="214" height="60" fill="url(#v)"/>` + tx(980, 50, 54, '#fff', '18H', 'G75', m))}</g>
   ${so(70, 1260, 21, am, 'Informações pelo WhatsApp', 800)}
   ${contatos.map(([n, t], i) => so(70 + i * passo, 1289, 20, '#fff', n) + tx(70 + i * passo, 1325, contatos.length > 2 ? 35 : 39, '#fff', t)).join('')}
